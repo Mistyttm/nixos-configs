@@ -233,9 +233,22 @@
           };
         };
         # Presence Tracking
-        presence = {
-          enabled = true;
-          incluide_offline_users_on_sync = true;
+        # Presence fans out to every member of every shared room (including
+        # large federated and bridged rooms) and is one of Synapse's most
+        # expensive features. Set to true to get online indicators back.
+        presence.enabled = false;
+
+        # Defaults (global_factor 0.5) send almost everything to Postgres.
+        # Autotuning (needs jemalloc, which the NixOS module preloads by
+        # default) evicts entries once Synapse's memory passes the target.
+        caches = {
+          global_factor = 4.0;
+          event_cache_size = "50K";
+          cache_autotuning = {
+            max_cache_memory_usage = "4096M";
+            target_cache_memory_usage = "3072M";
+            min_cache_ttl = "5m";
+          };
         };
 
         # Avatar MIME type
@@ -254,6 +267,26 @@
     services.postgresql = {
       enable = true;
       package = pkgs.postgresql_16;
+      # Sized for thedogpark (15 GiB RAM, 4 vCPU, SSD). Stock defaults
+      # (128 MB shared_buffers) left the ~29 GB Synapse DB with a ~77% buffer
+      # cache hit ratio. Changing shared_buffers restarts PostgreSQL.
+      settings = {
+        shared_buffers = "4GB";
+        effective_cache_size = "10GB";
+        work_mem = "32MB";
+        maintenance_work_mem = "1GB";
+        wal_buffers = "16MB";
+        min_wal_size = "1GB";
+        max_wal_size = "4GB";
+        checkpoint_completion_target = 0.9;
+        random_page_cost = 1.1;
+        effective_io_concurrency = 200;
+        max_worker_processes = 4;
+        max_parallel_workers = 4;
+        max_parallel_workers_per_gather = 2;
+        max_parallel_maintenance_workers = 2;
+        huge_pages = "try";
+      };
       ensureDatabases = [
         "mautrix-discord"
         "matrix-synapse"
