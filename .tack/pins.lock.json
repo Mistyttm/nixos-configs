@@ -111,9 +111,9 @@
     "type": "github",
     "owner": "Jovian-Experiments",
     "repo": "Jovian-NixOS",
-    "rev": "8ef2bb8e3f5111eb47942a6049c4c7002bd28d4d",
-    "narHash": "sha256-dsW2DdE1ZG9rEXVwIJW5AooWzr3Zb64onGaxPwGU8MI=",
-    "lastModified": 1795794906,
+    "rev": "0675c52b1fb3b358c5d4c835f8d879f1428f4c71",
+    "narHash": "sha256-3/5wIhAFoezOJL6gWHLlz+N4KEJxc4JlMnhjqwtTXm8=",
+    "lastModified": 1795879356,
     "public": true
   },
   "laminix": {
@@ -138,9 +138,9 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "a7007e69122c80d09252224b19cc5ad466627217",
-    "narHash": "sha256-Vp8DehfkzNRa+zOL7qU5y+M8FpTdS/k60br1vggwf24=",
-    "lastModified": 1795826707,
+    "rev": "1c58b5ecf39360364ecd66ae36a867e144e2caf7",
+    "narHash": "sha256-B2K5hSEQpVT+IUsl7mH0alfoa+5J2bV90LO/lV9aDR8=",
+    "lastModified": 1795906640,
     "public": true
   },
   "nix-index-database": {
@@ -174,9 +174,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-vscode-extensions",
-    "rev": "8ae3f97693cc51cc310107083b88c3c21c2050c7",
-    "narHash": "sha256-StfzUSyoKJrjfFfPAfY4vH/Rcl9OzRYGTA+cPPD8mV4=",
-    "lastModified": 1795849926,
+    "rev": "85a5f501d206e83e386fbd31cdcd7629173ee078",
+    "narHash": "sha256-xxa/oSXww8N4VjuP5q9Ua1wE1i+8qtbxcCwePlGyVB4=",
+    "lastModified": 1795934656,
     "public": true
   },
   "nix-wrapper-modules": {
