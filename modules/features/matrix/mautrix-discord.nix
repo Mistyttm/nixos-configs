@@ -1,6 +1,73 @@
 {...}: {
-  flake.nixosModules.mautrix-discord = {config, ...}: let
+  flake.nixosModules.mautrix-discord = {
+    config,
+    lib,
+    pkgs,
+    ...
+  }: let
     synapsePort = 8008;
+    bridgeSettings = config.services.mautrix-discord.settings;
+
+    # mautrix-discord only adds a DM to the user's m.direct when it first
+    # creates the portal room (and never for group DMs). Anything created while
+    # double puppeting was unavailable stays a "normal" room forever. This
+    # periodically merges every bridged DM / group DM portal into m.direct for
+    # each double-puppeted user. It only ever adds entries.
+    syncDirectChats = pkgs.writeShellApplication {
+      name = "mautrix-discord-sync-direct-chats";
+      runtimeInputs = [pkgs.coreutils pkgs.curl pkgs.jq config.services.postgresql.package];
+      runtimeEnv = {
+        HS = bridgeSettings.homeserver.address;
+        DOMAIN = bridgeSettings.homeserver.domain;
+        PUPPET_PREFIX = "@" + lib.removeSuffix "{{.}}" (bridgeSettings.bridge.username_template or "discord_{{.}}");
+        BOT_MXID = "@${bridgeSettings.appservice.bot.username}:${bridgeSettings.homeserver.domain}";
+      };
+      text = ''
+        q() { psql -X -q -At -F $'\t' -d mautrix-discord -c "$1"; }
+        uri() { jq -rn --arg s "$1" '$s|@uri'; }
+
+        q "SELECT custom_mxid, access_token, id FROM puppet
+           WHERE custom_mxid IS NOT NULL AND access_token IS NOT NULL" |
+        while IFS=$'\t' read -r mxid token dcid; do
+          [[ "$dcid" =~ ^[0-9]+$ ]] || continue
+          auth=(--header @<(printf 'Authorization: Bearer %s\n' "$token"))
+          pairs=$(mktemp)
+
+          # 1:1 DMs: the other side is recorded on the portal.
+          q "SELECT '$PUPPET_PREFIX' || other_user_id || ':$DOMAIN', mxid FROM portal
+             WHERE type = 1 AND receiver = '$dcid' AND mxid IS NOT NULL
+               AND other_user_id IS NOT NULL" >> "$pairs"
+
+          # Group DMs: file each one under the first other Discord member.
+          while read -r room; do
+            members=$(curl -sf "''${auth[@]}" "$HS/_matrix/client/v3/rooms/$(uri "$room")/joined_members") || continue
+            target=$(jq -r --arg me "$mxid" --arg prefix "$PUPPET_PREFIX" \
+              --arg bot "$BOT_MXID" --arg self "$PUPPET_PREFIX$dcid:$DOMAIN" '
+                .joined | keys as $k
+                | select($k | index($me))
+                | [$k[] | select(startswith($prefix) and . != $bot and . != $self)] | first // empty
+              ' <<< "$members")
+            [ -n "$target" ] && printf '%s\t%s\n' "$target" "$room" >> "$pairs"
+          done < <(q "SELECT mxid FROM portal WHERE type = 3 AND mxid IS NOT NULL")
+
+          url="$HS/_matrix/client/v3/user/$(uri "$mxid")/account_data/m.direct"
+          current=$(curl -sf "''${auth[@]}" "$url") || current='{}'
+          merged=$(jq -R -s --argjson cur "$current" '
+            reduce (split("\n")[] | select(length > 0) | split("\t")) as [$k, $r] ($cur;
+              .[$k] = ((.[$k] // []) + [$r] | unique))
+          ' "$pairs")
+          rm -f "$pairs"
+
+          before=$(jq '[.[]] | flatten | length' <<< "$current")
+          after=$(jq '[.[]] | flatten | length' <<< "$merged")
+          if [ "$after" -gt "$before" ]; then
+            curl -sf -X PUT "''${auth[@]}" -H 'Content-Type: application/json' \
+              --data-binary @- "$url" <<< "$merged" > /dev/null
+            echo "$mxid: added $((after - before)) room(s) to m.direct"
+          fi
+        done
+      '';
+    };
   in {
     lantian.harden.mautrix-discord = {
       enable = true;
@@ -73,6 +140,41 @@
         logging = {
           min_level = "info";
         };
+      };
+    };
+
+    systemd.services = {
+      # discordgo logs every gateway event type it doesn't know about, plus a
+      # line per websocket close, which rotates everything useful out of the
+      # journal on thedogpark within days.
+      mautrix-discord.serviceConfig.LogFilterPatterns = [
+        "~unknown event: "
+        "~error closing websocket"
+      ];
+
+      mautrix-discord-sync-direct-chats = {
+        description = "Add bridged Discord DMs to m.direct";
+        after = ["mautrix-discord.service" "matrix-synapse.service" "postgresql.service"];
+        requires = ["postgresql.service"];
+        serviceConfig = {
+          Type = "oneshot";
+          User = "mautrix-discord";
+          Group = "mautrix-discord";
+          ExecStart = lib.getExe syncDirectChats;
+          PrivateTmp = true;
+          ProtectSystem = "strict";
+          ProtectHome = true;
+          NoNewPrivileges = true;
+          RestrictAddressFamilies = ["AF_UNIX" "AF_INET" "AF_INET6"];
+        };
+      };
+    };
+
+    systemd.timers.mautrix-discord-sync-direct-chats = {
+      wantedBy = ["timers.target"];
+      timerConfig = {
+        OnBootSec = "5min";
+        OnUnitActiveSec = "10min";
       };
     };
 

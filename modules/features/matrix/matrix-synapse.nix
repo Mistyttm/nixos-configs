@@ -243,6 +243,7 @@
           "image/png"
           "image/jpeg"
           "image/gif"
+          "image/webp" # mautrix-discord fetches animated Discord avatars as animated webp
         ];
         max_avatar_size = "10M";
       };
