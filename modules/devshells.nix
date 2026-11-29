@@ -15,6 +15,7 @@
           pkgs.just
           pkgs.nixfmt
           pkgs.deadnix
+          pkgs.tack
         ]
         ++ config.pre-commit.settings.enabledPackages;
 
