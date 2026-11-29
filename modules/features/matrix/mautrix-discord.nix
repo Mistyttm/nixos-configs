@@ -25,13 +25,19 @@
       text = ''
         q() { psql -X -q -At -F $'\t' -d mautrix-discord -c "$1"; }
         uri() { jq -rn --arg s "$1" '$s|@uri'; }
+        tmp=$(mktemp -d)
+        trap 'rm -rf "$tmp"' EXIT
 
         q "SELECT custom_mxid, access_token, id FROM puppet
            WHERE custom_mxid IS NOT NULL AND access_token IS NOT NULL" |
         while IFS=$'\t' read -r mxid token dcid; do
           [[ "$dcid" =~ ^[0-9]+$ ]] || continue
-          auth=(--header @<(printf 'Authorization: Bearer %s\n' "$token"))
-          pairs=$(mktemp)
+          # Keep the token off the command line; mktemp files are 0600 and
+          # live in the unit's PrivateTmp.
+          printf 'Authorization: Bearer %s\n' "$token" > "$tmp/auth"
+          auth=(--header "@$tmp/auth")
+          pairs="$tmp/pairs"
+          : > "$pairs"
 
           # 1:1 DMs: the other side is recorded on the portal.
           q "SELECT '$PUPPET_PREFIX' || other_user_id || ':$DOMAIN', mxid FROM portal
@@ -47,16 +53,27 @@
                 | select($k | index($me))
                 | [$k[] | select(startswith($prefix) and . != $bot and . != $self)] | first // empty
               ' <<< "$members")
-            [ -n "$target" ] && printf '%s\t%s\n' "$target" "$room" >> "$pairs"
+            if [ -n "$target" ]; then
+              printf '%s\t%s\n' "$target" "$room" >> "$pairs"
+            fi
           done < <(q "SELECT mxid FROM portal WHERE type = 3 AND mxid IS NOT NULL")
 
           url="$HS/_matrix/client/v3/user/$(uri "$mxid")/account_data/m.direct"
-          current=$(curl -sf "''${auth[@]}" "$url") || current='{}'
+          # Only a 404 means "no m.direct yet". Any other failure must skip
+          # this user, or the PUT below would wipe their non-Discord DMs.
+          status=$(curl -s -o "$tmp/current" -w '%{http_code}' "''${auth[@]}" "$url") || status=000
+          case "$status" in
+            200) current=$(cat "$tmp/current") ;;
+            404) current='{}' ;;
+            *)
+              echo "$mxid: GET m.direct failed (HTTP $status), skipping" >&2
+              continue
+              ;;
+          esac
           merged=$(jq -R -s --argjson cur "$current" '
             reduce (split("\n")[] | select(length > 0) | split("\t")) as [$k, $r] ($cur;
               .[$k] = ((.[$k] // []) + [$r] | unique))
           ' "$pairs")
-          rm -f "$pairs"
 
           before=$(jq '[.[]] | flatten | length' <<< "$current")
           after=$(jq '[.[]] | flatten | length' <<< "$merged")
