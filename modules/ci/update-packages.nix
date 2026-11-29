@@ -31,7 +31,11 @@
     {
       name = "Update package version";
       id = "update_package";
-      env.PACKAGE = "\${{ matrix.package }}";
+      env = {
+        PACKAGE = "\${{ matrix.package }}";
+        # Flake pkgs don't allow unfree, so nix-update can't evaluate unfree packages without it
+        NIXPKGS_ALLOW_UNFREE = "1";
+      };
       run = script "update";
     }
     {

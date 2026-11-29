@@ -21,4 +21,5 @@ if [[ $version == $(nixeval "$attr.version") ]]; then
     exit 0
 fi
 
-nix-update --flake "$attr" --version "$version"
+# buildDotnetGlobalTool defines src/version inside nixpkgs, which nix-update rejects without this
+nix-update --flake "$attr" --version "$version" --override-filename packages/vpm/package.nix

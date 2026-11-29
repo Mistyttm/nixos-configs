@@ -39,6 +39,7 @@ jobs:
           name: opinionatedcache
           skipPush: true
       - env:
+          NIXPKGS_ALLOW_UNFREE: "1"
           PACKAGE: ${{ matrix.package }}
         id: update_package
         name: Update package version
@@ -47,12 +48,13 @@ jobs:
 
           # nix-update wraps CppNix onto PATH, whose `flake metadata` path isn't materialised under Lix
           nix shell --impure --expr "
-            let pkgs = import (builtins.getFlake \"git+file://$PWD\").inputs.nixpkgs { };
+            let pkgs = import (import \"$PWD/.tack\" { }).nixpkgs { };
             in pkgs.nix-update.override { nix = pkgs.lix; }
           " -c nix-update \
             "packages.x86_64-linux.${PACKAGE}" \
             --flake \
-            --use-update-script
+            --use-update-script \
+            --override-filename "packages/${PACKAGE}/package.nix"
 
           nix fmt -- "packages/${PACKAGE}"
 
@@ -198,6 +200,7 @@ jobs:
           name: opinionatedcache
           skipPush: true
       - env:
+          NIXPKGS_ALLOW_UNFREE: "1"
           PACKAGE: ${{ matrix.package }}
         id: update_package
         name: Update package version
@@ -206,12 +209,13 @@ jobs:
 
           # nix-update wraps CppNix onto PATH, whose `flake metadata` path isn't materialised under Lix
           nix shell --impure --expr "
-            let pkgs = import (builtins.getFlake \"git+file://$PWD\").inputs.nixpkgs { };
+            let pkgs = import (import \"$PWD/.tack\" { }).nixpkgs { };
             in pkgs.nix-update.override { nix = pkgs.lix; }
           " -c nix-update \
             "packages.x86_64-linux.${PACKAGE}" \
             --flake \
-            --use-update-script
+            --use-update-script \
+            --override-filename "packages/${PACKAGE}/package.nix"
 
           nix fmt -- "packages/${PACKAGE}"
 
