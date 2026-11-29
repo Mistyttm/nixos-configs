@@ -7,12 +7,7 @@
       vlc
       # thunderbird-bin
       protonmail-desktop
-      (pkgs.libreoffice-qt.override {
-        unwrapped = pkgs.libreoffice-qt-unwrapped.override {
-          langs = ["en-US"];
-          kdeIntegration = true;
-        };
-      })
+      libreoffice-qt
       zenity
       libnotify
       teams-for-linux
