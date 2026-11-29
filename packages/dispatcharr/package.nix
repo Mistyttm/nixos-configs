@@ -36,7 +36,7 @@
 in
   python.pkgs.buildPythonApplication (finalAttrs: {
     pname = "dispatcharr";
-    version = "0.33.0";
+    version = "0.34.1";
     pyproject = false;
 
     __structuredAttrs = true;
@@ -45,7 +45,7 @@ in
       owner = "Dispatcharr";
       repo = "Dispatcharr";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-4tixInQULynDaRYJrAqBrOJJTjGHTOTSo1KnXj5uW2w=";
+      hash = "sha256-hOAzNLMFHAI2HSRZ5q2ogoc+FkAK4s1kYKjuV1NUd+0=";
     };
 
     postPatch = ''

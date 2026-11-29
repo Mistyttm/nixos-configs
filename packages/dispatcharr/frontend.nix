@@ -12,7 +12,7 @@ buildNpmPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/frontend";
 
-  npmDepsHash = "sha256-pcuG3d9PSB/wgNM+53kT+5T6Xj/gRQqnbIoaSRu1Mms=";
+  npmDepsHash = "sha256-yQqG1zEJSz9Dz07HSyzL3vf2aDCbXYdX6vaX2lgLVrw=";
   npmDepsFetcherVersion = 2;
   # webworkify-webpack (via mpegts.js) is a git dependency without a lockfile.
   forceGitDeps = true;
