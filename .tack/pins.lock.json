@@ -156,9 +156,9 @@
     "type": "github",
     "owner": "Infinidoge",
     "repo": "nix-minecraft",
-    "rev": "84df0ff2595126f95f73c28755b0e02563f60f41",
-    "narHash": "sha256-5RQHflT0zeNzTvDNaNNvfb0lL2dd9JcsbT/dlKNdfyw=",
-    "lastModified": 1795935427,
+    "rev": "ba02e6a37a9facb3b9f9ce2a32e3890d192bae87",
+    "narHash": "sha256-UnTC9lImbzmO3j4hdjQRWXDcf5XSpUIF8RBxImggaWk=",
+    "lastModified": 1796024664,
     "public": true
   },
   "nix-topology": {
