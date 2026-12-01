@@ -74,6 +74,16 @@
           }
         ];
       }
+      {
+        # HostHatch storage VPS over WireGuard; reports down until it joins wg0.
+        job_name = "theboneyard";
+        static_configs = [
+          {
+            targets = ["10.100.0.7:9100"]; # node
+            labels = {host = "theboneyard";};
+          }
+        ];
+      }
     ];
 
     nixpkgs.config.cudaSupport = true;

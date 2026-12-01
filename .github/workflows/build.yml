@@ -127,6 +127,9 @@ jobs:
             system: puppypc
           - arch: x86_64-linux
             runner: ubuntu-latest
+            system: theboneyard
+          - arch: x86_64-linux
+            runner: ubuntu-latest
             system: thedogpark
           - arch: x86_64-linux
             runner: ubuntu-latest
@@ -392,6 +395,7 @@ jobs:
             systems:
               - puppylaptop
               - puppypc
+              - theboneyard
               - thedogpark
               - thekennel
     timeout-minutes: 360

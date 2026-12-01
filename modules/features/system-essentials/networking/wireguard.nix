@@ -17,8 +17,9 @@
       dynamicEndpointRefreshRestartSeconds = 5;
     };
 
-    # Public key of foodbowl's WireGuard keypair (`wg genkey | tee key | wg pubkey`).
-    # While null, thedogpark does not list foodbowl as a peer.
+    # Public key of theboneyard's WireGuard keypair (`wg genkey | tee key | wg pubkey`).
+    # While null, thedogpark does not list theboneyard as a peer.
+    theboneyardPublicKey = null;
 
     profiles = {
       # Template profile for puppypc.
@@ -55,33 +56,39 @@
           listenPort = 51820;
           privateKeyFile = config.sops.secrets."dogpark_key".path;
 
-          peers = [
-            {
-              name = "thekennel";
-              publicKey = "PV35fOdFKVsftJ7lh+xVTYxDY9fw4mgN9hwlrDOnzlk=";
-              allowedIPs = ["10.100.0.2/32"];
-            }
-            {
-              name = "puppypc";
-              publicKey = "3P03yC/x9XLleiWhb3KgiiF9Jei69eMOVOzaqczW5QQ=";
-              allowedIPs = ["10.100.0.4/32"];
-            }
-            {
-              name = "puppylaptop";
-              publicKey = "YLEqUsdRe8LCXOHK6/8ct3ncSaaCqAoQLjiWWeGVl2s=";
-              allowedIPs = ["10.100.0.3/32"];
-            }
-            {
-              name = "puppyphone";
-              publicKey = "EGyYm8V/RvQD5FFEXCKpBDAP7Pg5sehfHSdJmqeXIGk=";
-              allowedIPs = ["10.100.0.5/32"];
-            }
-            {
-              name = "foodbowl";
-              publicKey = "/nUdeg664YeQQ8KDMJ7dz1XNnsmW1OUD6kWW/HShr14=";
-              allowedIPs = ["10.100.0.6/32"];
-            }
-          ];
+          peers =
+            [
+              {
+                name = "thekennel";
+                publicKey = "PV35fOdFKVsftJ7lh+xVTYxDY9fw4mgN9hwlrDOnzlk=";
+                allowedIPs = ["10.100.0.2/32"];
+              }
+              {
+                name = "puppypc";
+                publicKey = "3P03yC/x9XLleiWhb3KgiiF9Jei69eMOVOzaqczW5QQ=";
+                allowedIPs = ["10.100.0.4/32"];
+              }
+              {
+                name = "puppylaptop";
+                publicKey = "YLEqUsdRe8LCXOHK6/8ct3ncSaaCqAoQLjiWWeGVl2s=";
+                allowedIPs = ["10.100.0.3/32"];
+              }
+              {
+                name = "puppyphone";
+                publicKey = "EGyYm8V/RvQD5FFEXCKpBDAP7Pg5sehfHSdJmqeXIGk=";
+                allowedIPs = ["10.100.0.5/32"];
+              }
+              {
+                name = "foodbowl";
+                publicKey = "/nUdeg664YeQQ8KDMJ7dz1XNnsmW1OUD6kWW/HShr14=";
+                allowedIPs = ["10.100.0.6/32"];
+              }
+            ]
+            ++ lib.optional (theboneyardPublicKey != null) {
+              name = "theboneyard";
+              publicKey = theboneyardPublicKey;
+              allowedIPs = ["10.100.0.7/32"];
+            };
         };
       };
 
@@ -91,6 +98,19 @@
         interfaces.wg0 = {
           ips = ["10.100.0.6/24"];
           privateKeyFile = config.sops.secrets."foodbowl_key".path;
+
+          peers = [
+            thedogpark
+          ];
+        };
+      };
+
+      # HostHatch storage VPS.
+      theboneyard = {
+        allowedUDPPorts = [];
+        interfaces.wg0 = {
+          ips = ["10.100.0.7/24"];
+          privateKeyFile = config.sops.secrets."theboneyard_key".path;
 
           peers = [
             thedogpark
@@ -173,6 +193,12 @@
       # Only declared on foodbowl so other hosts don't need this key in
       # secrets/wireguard.yaml before they can activate.
       sops.secrets."foodbowl_key" = lib.mkIf (selectedProfileName == "foodbowl") {
+        sopsFile = self.secrets.wireguard;
+        owner = "root";
+        group = "root";
+      };
+
+      sops.secrets."theboneyard_key" = lib.mkIf (selectedProfileName == "theboneyard") {
         sopsFile = self.secrets.wireguard;
         owner = "root";
         group = "root";

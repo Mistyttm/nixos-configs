@@ -40,7 +40,7 @@
             else true;
         };
         grub =
-          if config.networking.hostName == "thedogpark"
+          if builtins.elem config.networking.hostName ["thedogpark" "theboneyard"]
           then {
             enable = true;
             device = "/dev/vda";
