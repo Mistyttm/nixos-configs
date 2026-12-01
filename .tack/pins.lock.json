@@ -174,9 +174,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-vscode-extensions",
-    "rev": "8689236c7e2da35d2fa4d69cc5db50220f745477",
-    "narHash": "sha256-CUX4GPVZY9+mthzh8zTDwh4KWMYNCa5QZF/E0zzyxls=",
-    "lastModified": 1796023375,
+    "rev": "a18ae486875d6fba71c9b13445c5814f8ae1ec83",
+    "narHash": "sha256-PLFtb2eZqYvwYIb0sXAyLPIrbpVUN7zndsueNHTwzFk=",
+    "lastModified": 1796138300,
     "public": true
   },
   "nix-wrapper-modules": {
