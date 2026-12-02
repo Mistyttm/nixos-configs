@@ -1,15 +1,6 @@
-diff --git a/app/config.py b/app/config.py
-index 45ee0f4..32bf3d8 100644
 --- a/app/config.py
 +++ b/app/config.py
-@@ -31,25 +31,27 @@ def env_int(key: str, default: int) -> int:
-     except ValueError:
-         return default
- 
- 
- # Initialize session cache at module level so Flask-Session can access it
- 
- # Ensure database directory exists
+@@ -65,11 +65,13 @@
  # Use /data/database for container deployments, fall back to local for development
  
  
@@ -23,12 +14,5 @@ index 45ee0f4..32bf3d8 100644
 -DATABASE_DIR.mkdir(exist_ok=True)
 +DATABASE_DIR.mkdir(parents=True, exist_ok=True)
  
- SESSION_CACHELIB = RobustFileSystemCache(
-     str(DATABASE_DIR / "sessions"),
-     threshold=1000,  # Max files before cleanup
-     default_timeout=86400,  # 24 hours
-     mode=0o600,  # Restrict file permissions
- )
- 
- # Define secrets file location next to database
- SECRETS_FILE = DATABASE_DIR / "secrets.json"
+ # Seconds without activity before a session ends. Flask-Session gives each
+ # session file this timeout (app.permanent_session_lifetime); default_timeout
