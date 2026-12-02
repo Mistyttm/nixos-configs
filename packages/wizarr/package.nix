@@ -51,6 +51,7 @@ in
     # Mirrors [project].dependencies in upstream's pyproject.toml.
     dependencies = with python.pkgs; [
       apprise
+      brotli
       cachetools
       cryptography
       email-validator
