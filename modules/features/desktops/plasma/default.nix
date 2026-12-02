@@ -14,7 +14,12 @@
 
     environment.plasma6.excludePackages = with pkgs.kdePackages; [
       konsole
+      # Update checks are meaningless on NixOS; also drops DiscoverNotifier
+      discover
     ];
+
+    # Native Wayland for Electron apps instead of XWayland
+    environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
     environment.systemPackages = with pkgs.kdePackages;
       [

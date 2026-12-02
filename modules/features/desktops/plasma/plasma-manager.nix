@@ -327,6 +327,7 @@
           "AC/SuspendAndShutdown".AutoSuspendAction = 0;
           Inhibitions.BlockedInhibitions = "Steam:Client interface";
         };
+        baloofilerc."Basic Settings".Indexing-Enabled = false;
         plasmanotifyrc."Applications/org.kde.discover" = {
           ShowBadges = false;
           ShowInHistory = false;
