@@ -37,18 +37,6 @@
         key = "github_token";
       };
 
-      sops.templates."nix-netrc" = {
-        path = "/etc/nix/netrc";
-        owner = "root";
-        group = "root";
-        mode = "0600";
-        content = ''
-          machine github.com
-          login token
-          password ${config.sops.placeholder.github_token}
-        '';
-      };
-
       sops.templates."nix-access-tokens" = {
         path = "/etc/nix/access-tokens.conf";
         owner = "root";
@@ -91,8 +79,8 @@
         optimise = {
           automatic = true;
         };
+        # No github.com netrc: GitHub 404s archive downloads sent with token basic auth.
         extraOptions = ''
-          netrc-file = /etc/nix/netrc
           !include /etc/nix/access-tokens.conf
         '';
       };
