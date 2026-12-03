@@ -236,7 +236,7 @@
         # Presence fans out to every member of every shared room (including
         # large federated and bridged rooms) and is one of Synapse's most
         # expensive features. Set to true to get online indicators back.
-        presence.enabled = false;
+        presence.enabled = true;
 
         # Defaults (global_factor 0.5) send almost everything to Postgres.
         # Autotuning (needs jemalloc, which the NixOS module preloads by
