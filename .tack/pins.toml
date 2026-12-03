@@ -13,6 +13,10 @@ nixpkgs-lib = "nixpkgs"
 [omit_inputs]
 names = ["flake-compat"]
 
+[inputs.chaotic]
+url = "github:chaotic-cx/nyx/nyxpkgs-unstable"
+group = "desktop"
+
 [inputs.devshell]
 url = "github:numtide/devshell"
 group = "tooling"
