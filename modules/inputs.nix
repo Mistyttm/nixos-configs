@@ -1,6 +1,5 @@
 {
   inputs,
-  lib,
   config,
   ...
 }: {
@@ -14,7 +13,7 @@
     };
 
     flake-file = {
-      url = lib.mkDefault "github:Mistyttm/flake-file/tack-additions";
+      url = "github:denful/flake-file";
       group = "core";
     };
     flake-parts = {

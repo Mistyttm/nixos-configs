@@ -22,7 +22,7 @@ url = "github:Mic92/direnv-instant"
 group = "tooling"
 
 [inputs.flake-file]
-url = "github:Mistyttm/flake-file/tack-additions"
+url = "github:denful/flake-file"
 group = "core"
 
 [inputs.flake-parts]
