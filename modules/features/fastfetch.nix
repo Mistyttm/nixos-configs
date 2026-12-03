@@ -1,8 +1,12 @@
-{inputs, ...}: {
+{
+  inputs,
+  self,
+  ...
+}: {
   flake.homeModules.fastfetch = {pkgs, ...}: {
     programs.fastfetch = {
       enable = true;
-      package = pkgs.fastfetch;
+      package = self.packages.${pkgs.stdenv.hostPlatform.system}.fastfetch;
     };
   };
 
