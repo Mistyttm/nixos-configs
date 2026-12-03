@@ -57,6 +57,9 @@
       inherit (pkgs.linuxPackages) cpupower;
     }));
 
+    # EAC's installer escapes Proton's container via flatpak-spawn --host when Steam didn't launch the game (e.g. Heroic).
+    specialisation.eac.configuration.services.flatpak.enable = true;
+
     environment.systemPackages = [pkgs.sbctl pkgs.sbsigntool];
   };
 }
