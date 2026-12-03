@@ -25,6 +25,7 @@
       loki-server
       matrix-alertmanager-bot
       vpn-confinement
+      microvm-host
     ];
 
     networking.hostName = "thekennel";
@@ -46,6 +47,25 @@
       };
       wireguard = {
         enable = true;
+      };
+      # Public-facing (via thedogpark's nginx), so isolated from the LAN.
+      microvm = {
+        enable = true;
+        guests = {
+          seerr = {
+            index = 11;
+            modules = [self.nixosModules.seerr];
+            tcpPorts = [5055];
+            mem = 1536;
+            stateVersion = "26.11";
+          };
+          wizarr = {
+            index = 12;
+            modules = [self.nixosModules.wizarr-service];
+            tcpPorts = [5690];
+            stateVersion = "26.11";
+          };
+        };
       };
     };
 

@@ -6,6 +6,29 @@
   }: let
     hostName = config.networking.hostName or "";
 
+    # Listen on this host's wg0 address and forward to a doggate.microvm guest,
+    # keeping the client headers thedogpark already set.
+    microvmPassthrough = guest: port: {
+      listen = [
+        {
+          addr = "10.100.0.2";
+          inherit port;
+        }
+      ];
+      locations."/" = {
+        proxyPass = "http://${config.doggate.microvm.guests.${guest}.address}:${toString port}";
+        proxyWebsockets = true;
+        extraConfig = ''
+          proxy_buffering off;
+          proxy_set_header Host $host;
+          proxy_set_header X-Real-IP $http_x_real_ip;
+          proxy_set_header X-Forwarded-For $http_x_forwarded_for;
+          proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+          proxy_set_header X-Forwarded-Host $http_x_forwarded_host;
+        '';
+      };
+    };
+
     profiles = {
       thekennel = {
         firewallPorts = [
@@ -50,6 +73,10 @@
               '';
             };
           };
+
+          # thedogpark proxies these over wg0; the services live in microVMs.
+          "seerr-wireguard" = microvmPassthrough "seerr" 5055;
+          "wizarr-wireguard" = microvmPassthrough "wizarr" 5690;
 
           "homepage-lan" = {
             listen = [

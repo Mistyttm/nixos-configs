@@ -58,6 +58,10 @@ omit_inputs = ["nix-github-actions"]
 url = "github:jackboykin/laminix"
 group = "system"
 
+[inputs.microvm]
+url = "github:microvm-nix/microvm.nix"
+group = "server"
+
 [inputs.mkdocs-flake]
 url = "github:applicative-systems/mkdocs-flake"
 group = "tooling"

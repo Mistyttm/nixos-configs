@@ -7,6 +7,13 @@
   }: let
     # RouterOS REST API on the hAP ax3, used by the Network tab.
     routerUrl = "http://192.168.0.1";
+
+    # seerr/wizarr may run in microVMs (doggate.microvm) instead of on this host.
+    vmGuests = lib.attrByPath ["doggate" "microvm" "guests"] {} config;
+    serviceUrl = name: port:
+      if vmGuests ? ${name}
+      then "http://${vmGuests.${name}.address}:${toString port}"
+      else "http://127.0.0.1:${toString port}";
     routerAuth = {
       username = "{{HOMEPAGE_VAR_MIKROTIK_USERNAME}}";
       password = "{{HOMEPAGE_VAR_MIKROTIK_PASSWORD}}";
@@ -321,7 +328,7 @@
                 };
               }
             ]
-            ++ lib.optionals config.services.seerr.enable [
+            ++ lib.optionals (config.services.seerr.enable || vmGuests ? seerr) [
               {
                 "Seerr" = {
                   icon = "seerr";
@@ -329,13 +336,13 @@
                   description = "Media requests";
                   widget = {
                     type = "seerr";
-                    url = "http://127.0.0.1:5055";
+                    url = serviceUrl "seerr" 5055;
                     key = "{{HOMEPAGE_VAR_JELLYSEERR_API_KEY}}";
                   };
                 };
               }
             ]
-            ++ lib.optionals config.services.wizarr.enable [
+            ++ lib.optionals ((config.services.wizarr.enable or false) || vmGuests ? wizarr) [
               {
                 "Wizarr" = {
                   icon = "wizarr";
@@ -343,7 +350,7 @@
                   description = "Media server invitations";
                   widget = {
                     type = "customapi";
-                    url = "http://127.0.0.1:5690/api/status";
+                    url = "${serviceUrl "wizarr" 5690}/api/status";
                     method = "GET";
                     headers = {
                       "X-API-Key" = "{{HOMEPAGE_VAR_WIZARR_API_KEY}}";

@@ -8,11 +8,9 @@
       self.nixosModules.prowlarr
       self.nixosModules.radarr
       self.nixosModules.recyclarr
-      self.nixosModules.seerr
       self.nixosModules.shelfmark
       self.nixosModules.sonarr
       self.nixosModules.tdarr
-      self.nixosModules.wizarr-service
     ];
 
     users.groups.media = {
