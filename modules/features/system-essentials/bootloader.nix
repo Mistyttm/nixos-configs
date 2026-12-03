@@ -33,10 +33,7 @@
 
       loader = {
         efi = {
-          canTouchEfiVariables =
-            if config.boot.loader.grub.efiInstallAsRemovable == true
-            then false
-            else true;
+          canTouchEfiVariables = !(config.boot.loader.grub.enable && config.boot.loader.grub.efiInstallAsRemovable);
         };
         grub =
           if config.networking.hostName == "thedogpark"
@@ -49,7 +46,7 @@
             enable = false;
           }
           else {
-            enable = true;
+            enable = lib.mkDefault true;
             efiSupport = true;
             efiInstallAsRemovable = true;
             devices = ["nodev"];

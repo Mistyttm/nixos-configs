@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "chaotic": "github:chaotic-cx/nyx/nyxpkgs-unstable",
     "devshell": "github:numtide/devshell",
     "direnv-instant": "github:Mic92/direnv-instant",
     "flake-file": "github:denful/flake-file",
@@ -25,6 +26,15 @@
     "sops-nix": "github:Mic92/sops-nix",
     "tack": "github:manic-systems/tack",
     "vpn-confinement": "github:Maroka-chan/VPN-Confinement"
+  },
+  "chaotic": {
+    "type": "github",
+    "owner": "chaotic-cx",
+    "repo": "nyx",
+    "rev": "744742813aff48b5b91c06b6310c227de5c78b0f",
+    "narHash": "sha256-hbjWVgzKKx1NmMMwAz6pHNebbACm+96HqHRlSSIKau0=",
+    "lastModified": 1796249278,
+    "public": true
   },
   "devshell": {
     "type": "github",

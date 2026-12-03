@@ -1,5 +1,9 @@
 {self, ...}: {
-  flake.nixosModules.puppypcConfiguration = {pkgs, ...}: {
+  flake.nixosModules.puppypcConfiguration = {
+    lib,
+    pkgs,
+    ...
+  }: {
     # import any other modules from here
     imports = with self.nixosModules; [
       puppypcHardware
@@ -30,6 +34,7 @@
       ollama
       jovian
       cachyosKernel
+      cachyosEac
       protonDrive
       openconnect
       skwd
@@ -54,6 +59,9 @@
       blacklistNova = true;
       nvidiaContainerToolkit = true;
     };
+
+    # CachyOS only ships signed open modules for the stable branch.
+    specialisation.eac.configuration.hardware.nvidia-custom.driverChannel = lib.mkForce "stable";
 
     doggate.wireguard = {
       enable = true;
