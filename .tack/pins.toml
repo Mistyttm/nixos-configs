@@ -103,6 +103,10 @@ group = "core"
 url = "github:nix-community/plasma-manager"
 group = "desktop"
 
+[inputs.sable-next]
+url = "github:SableClient/sable-next"
+group = "desktop"
+
 [inputs.skwd-wall]
 url = "github:liixini/skwd-wall/nix"
 group = "desktop"

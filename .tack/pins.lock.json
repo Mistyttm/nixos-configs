@@ -22,6 +22,7 @@
     "nixos-hardware": "github:NixOS/nixos-hardware",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "plasma-manager": "github:nix-community/plasma-manager",
+    "sable-next": "github:SableClient/sable-next",
     "skwd-wall": "github:liixini/skwd-wall/nix",
     "sops-nix": "github:Mic92/sops-nix",
     "tack": "github:manic-systems/tack",
@@ -221,6 +222,15 @@
     "rev": "a19a2a029fa180911bd89c554dca1616e10f4c1d",
     "narHash": "sha256-jZhZkzAwc7f3exzcTDJWP2WCAchCv0iNC3UF/QsahdQ=",
     "lastModified": 1785762349,
+    "public": true
+  },
+  "sable-next": {
+    "type": "github",
+    "owner": "SableClient",
+    "repo": "sable-next",
+    "rev": "1438e9778c0cd62379e20ac3e21151fd5d31cc13",
+    "narHash": "sha256-8e3a8EhxPAon7Db1UUHlcSX5q2Q2DnaXUwg7MKvbPmI=",
+    "lastModified": 1796293502,
     "public": true
   },
   "skwd-wall": {
