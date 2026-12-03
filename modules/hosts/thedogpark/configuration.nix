@@ -105,6 +105,9 @@
 
     programs.nh.flake = "/home/misty/nixos-configs";
 
+    # Journal had grown to 4G on the 62G disk.
+    services.journald.settings.Journal.SystemMaxUse = "500M";
+
     systemd.services.mistyttmpersonalsite = {
       description = "Build and run Vite for the MistyTTM Personal Site in production mode";
       after = ["network.target"];
