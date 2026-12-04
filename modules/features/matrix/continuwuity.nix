@@ -54,6 +54,11 @@ in {
         allow_registration = true;
         new_user_displayname_suffix = "";
         trusted_servers = ["matrix.org"];
+        # Synapse's key; expired when Synapse was stopped for the migration.
+        old_verify_keys."ed25519:a_NFDq" = {
+          key = "6Sy076KXF6/FLmzBT5wpmYehUS2US5a6d7SKpbcdPwc";
+          expired_ts = 1796390674630;
+        };
         turn_uris = synapse.turn_uris;
         turn_secret_file = "/run/credentials/continuwuity.service/turn_secret";
       };

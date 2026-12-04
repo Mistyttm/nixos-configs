@@ -16,6 +16,8 @@
       prometheus-exporter
       deploy-jump
       matrix-maintenance
+      matrix-continuwuity
+      exowodus-relay
     ];
 
     networking.hostName = "thedogpark";
