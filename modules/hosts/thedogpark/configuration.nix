@@ -15,6 +15,7 @@
       motd
       prometheus-exporter
       deploy-jump
+      matrix-maintenance
     ];
 
     networking.hostName = "thedogpark";
