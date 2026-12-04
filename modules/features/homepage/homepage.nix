@@ -790,7 +790,7 @@
         {
           "Matrix" = [
             {
-              "Synapse" = {
+              "Continuwuity" = {
                 icon = "matrix";
                 href = "https://mistyttm.dev";
                 description = "Matrix homeserver";
@@ -799,22 +799,8 @@
                   url = "http://localhost:9090";
                   metrics = [
                     {
-                      label = "In-flight";
-                      query = "sum(synapse_http_server_in_flight_requests_count{job=\"thedogpark\"})";
-                      format = {type = "number";};
-                    }
-                    {
-                      label = "Federation TX";
-                      query = "rate(synapse_federation_client_sent_transactions_total{job=\"thedogpark\"}[5m])";
-                      format = {
-                        type = "number";
-                        options = {maximumFractionDigits = 2;};
-                        suffix = "/s";
-                      };
-                    }
-                    {
-                      label = "Events";
-                      query = "synapse_storage_events_persisted_events_total{job=\"thedogpark\"}";
+                      label = "Metrics";
+                      query = "up{job=\"thedogpark\", instance=\"10.100.0.1:9148\"}";
                       format = {type = "number";};
                     }
                   ];

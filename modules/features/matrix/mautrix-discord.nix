@@ -1,11 +1,12 @@
-{...}: {
+{self, ...}: {
   flake.nixosModules.mautrix-discord = {
     config,
     lib,
     pkgs,
     ...
   }: let
-    synapsePort = 8008;
+    # exowodus proxy on Synapse's old port; the README routes encrypted bridges through it.
+    homeserverPort = 8008;
     bridgeSettings = config.services.mautrix-discord.settings;
 
     # mautrix-discord only adds a DM to the user's m.direct when it first
@@ -91,19 +92,34 @@
       postgresql = true;
       bindPaths = ["/var/lib/mautrix-discord"];
     };
+    # Formerly the Synapse shared-secret-auth key; now the as_token of the
+    # `doublepuppet` appservice registered on Continuwuity.
+    sops.secrets."shared_secret_auth_config".sopsFile = self.secrets.synapse;
     sops.templates."mautrix-discord-env" = {
       content = ''
-        MAUTRIX_DISCORD_BRIDGE_LOGIN_SHARED_SECRET=${config.sops.placeholder."shared_secret_auth_config"}
+        MAUTRIX_DISCORD_BRIDGE_LOGIN_SHARED_SECRET=as_token:${config.sops.placeholder."shared_secret_auth_config"}
       '';
+    };
+
+    # Only the bridge uses Postgres now. Kept on 16 to match the data directory.
+    services.postgresql = {
+      enable = true;
+      package = pkgs.postgresql_16;
+      ensureDatabases = ["mautrix-discord"];
+      ensureUsers = [
+        {
+          name = "mautrix-discord";
+          ensureDBOwnership = true;
+        }
+      ];
     };
 
     services.mautrix-discord = {
       enable = true;
-      registerToSynapse = true;
       environmentFile = config.sops.templates."mautrix-discord-env".path;
       settings = {
         homeserver = {
-          address = "http://localhost:${toString synapsePort}";
+          address = "http://localhost:${toString homeserverPort}";
           domain = "mistyttm.dev";
         };
         appservice = {
@@ -171,7 +187,7 @@
 
       mautrix-discord-sync-direct-chats = {
         description = "Add bridged Discord DMs to m.direct";
-        after = ["mautrix-discord.service" "matrix-synapse.service" "postgresql.service"];
+        after = ["mautrix-discord.service" "exowodus-proxy.service" "postgresql.service"];
         requires = ["postgresql.service"];
         serviceConfig = {
           Type = "oneshot";
