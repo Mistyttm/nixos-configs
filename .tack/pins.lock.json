@@ -131,9 +131,9 @@
     "type": "github",
     "owner": "jackboykin",
     "repo": "laminix",
-    "rev": "26379302508d529c0cdfca412916672ac1e89087",
-    "narHash": "sha256-tQcU77TTemcy0Omlzu2/fmfBQUszl+nB0Ea5JMmxr84=",
-    "lastModified": 1795150694,
+    "rev": "3f670013bb2c112691a3d4ad920071c41527eff2",
+    "narHash": "sha256-98/bW15sZWR7oF4swHdjezSVoaH6MRMfv0iLYDdEtCg=",
+    "lastModified": 1796331463,
     "public": true
   },
   "mkdocs-flake": {
