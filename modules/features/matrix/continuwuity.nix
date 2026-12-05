@@ -14,7 +14,7 @@ in {
         port = [continuwuityPort];
         max_request_size = 50 * 1024 * 1024;
         # Token-gated: tokens come from `!admin token issue`.
-        allow_registration = true;
+        allow_registration = false;
         new_user_displayname_suffix = "";
         trusted_servers = ["matrix.org"];
         # Synapse's key, retired when Synapse was stopped for the migration.
