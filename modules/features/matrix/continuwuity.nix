@@ -4,6 +4,7 @@
 in {
   flake.nixosModules.matrix-continuwuity = {config, ...}: {
     sops.secrets."turn_shared_secret".sopsFile = self.secrets.synapse;
+    sops.secrets."continuwuity_smtp_uri".sopsFile = self.secrets.synapse;
 
     services.matrix-continuwuity = {
       enable = true;
@@ -27,13 +28,26 @@ in {
         ];
         turn_secret_file = "/run/credentials/continuwuity.service/turn_secret";
         allow_prometheus_metrics = true;
+
+        # MSC1929 contact, served at /.well-known/matrix/support.
+        well_known.support_email = "matrix@mistyttm.dev";
+
+        # Email for account 3PIDs and self-service password resets.
+        smtp = {
+          connection_uri_file = "/run/credentials/continuwuity.service/smtp_uri";
+          sender = "Misty TTM Matrix <noreply@mistyttm.dev>";
+        };
       };
     };
 
     # DynamicUser can't own the sops file.
     systemd.services.continuwuity.serviceConfig.LoadCredential = [
       "turn_secret:${config.sops.secrets."turn_shared_secret".path}"
+      "smtp_uri:${config.sops.secrets."continuwuity_smtp_uri".path}"
     ];
+
+    # Otherwise it falls through to the personal site's catch-all location.
+    services.nginx.virtualHosts."mistyttm.dev".locations."= /.well-known/matrix/support".proxyPass = "http://127.0.0.1:${toString continuwuityPort}";
 
     # Same WireGuard address/port thekennel scraped Synapse on.
     services.nginx.virtualHosts."continuwuity-metrics" = {
