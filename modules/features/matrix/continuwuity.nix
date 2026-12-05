@@ -4,9 +4,8 @@
 in {
   flake.nixosModules.matrix-continuwuity = {config, ...}: {
     sops.secrets."turn_shared_secret".sopsFile = self.secrets.synapse;
-    # Re-enable with the smtp block below once mail.mistyttm.dev accepts
-    # connections; Continuwuity won't start if its SMTP test fails.
-    # sops.secrets."continuwuity_smtp_uri".sopsFile = self.secrets.synapse;
+    # Continuwuity won't start if this is missing or its SMTP test fails.
+    sops.secrets."continuwuity_smtp_uri".sopsFile = self.secrets.synapse;
 
     services.matrix-continuwuity = {
       enable = true;
@@ -54,7 +53,7 @@ in {
     # DynamicUser can't own the sops file.
     systemd.services.continuwuity.serviceConfig.LoadCredential = [
       "turn_secret:${config.sops.secrets."turn_shared_secret".path}"
-      # "smtp_uri:${config.sops.secrets."continuwuity_smtp_uri".path}"
+      "smtp_uri:${config.sops.secrets."continuwuity_smtp_uri".path}"
     ];
 
     # Otherwise it falls through to the personal site's catch-all location.
