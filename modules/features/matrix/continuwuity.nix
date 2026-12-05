@@ -40,10 +40,10 @@ in {
         };
 
         # Email for account 3PIDs and self-service password resets.
-        # smtp = {
-        #   connection_uri_file = "/run/credentials/continuwuity.service/smtp_uri";
-        #   sender = "Misty TTM Matrix <noreply@mistyttm.dev>";
-        # };
+        smtp = {
+          connection_uri_file = "/run/credentials/continuwuity.service/smtp_uri";
+          sender = "Misty TTM Matrix <noreply@mistyttm.dev>";
+        };
 
         url_preview_domain_contains_allowlist = ["*"];
         require_auth_for_profile_requests = true;
