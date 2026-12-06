@@ -23,7 +23,7 @@
       (final: prev: let
         nyx = inputs.chaotic.overlays.default final prev;
       in {
-        inherit (nyx) linuxPackages_cachyos-eac-bin systemd-boot-cachyos-signed systemd_cachyos-eac zfs_cachyos;
+        inherit (nyx) linuxPackages_cachyos-eac-bin systemd-boot-cachyos-signed systemd_cachyos-eac zfs_cachyos nvidia_cachyos linuxPackages_cachyos;
       })
     ];
 
