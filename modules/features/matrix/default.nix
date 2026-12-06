@@ -5,6 +5,7 @@
       self.nixosModules.exowodus-proxy
       self.nixosModules.mautrix-discord
       self.nixosModules.coturn
+      self.nixosModules.matrix-livekit
       self.nixosModules.draupnir
       self.nixosModules.matrix-notify
     ];
@@ -20,6 +21,8 @@
         "coturn.service"
         "mautrix-discord.service"
         "draupnir.service"
+        "livekit.service"
+        "lk-jwt-service.service"
         "mistyttmpersonalsite.service"
         "acme-mistyttm.dev.service"
         "acme-jellyfin.mistyttm.dev.service"

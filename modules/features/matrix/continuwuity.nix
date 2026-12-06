@@ -2,10 +2,19 @@
   continuwuityPort = 6167;
   archiveDir = "/var/lib/exowodus";
 in {
-  flake.nixosModules.matrix-continuwuity = {config, ...}: {
+  flake.nixosModules.matrix-continuwuity = {
+    config,
+    pkgs,
+    ...
+  }: {
     sops.secrets."turn_shared_secret".sopsFile = self.secrets.synapse;
     # Continuwuity won't start if this is missing or its SMTP test fails.
     sops.secrets."continuwuity_smtp_uri".sopsFile = self.secrets.synapse;
+    # Same value Draupnir checks; the config only takes it inline, so it goes in via env.
+    sops.secrets."draupnir_antispam_secret".sopsFile = self.secrets.synapse;
+    sops.templates."continuwuity-antispam.env".content = ''
+      CONTINUWUITY_ANTISPAM__DRAUPNIR__SECRET=${config.sops.placeholder."draupnir_antispam_secret"}
+    '';
 
     services.matrix-continuwuity = {
       enable = true;
@@ -44,6 +53,11 @@ in {
           sender = "Misty TTM Matrix <noreply@mistyttm.dev>";
         };
 
+        antispam.draupnir.base_url = "http://127.0.0.1:${toString config.services.draupnir.settings.web.port}";
+
+        # Run by the weekly SIGUSR2 timer below; matches Synapse's old 10d remote_media_lifetime.
+        admin_signal_execute = ["media delete-past-remote-media -b 10d"];
+
         url_preview_domain_contains_allowlist = ["*"];
         require_auth_for_profile_requests = true;
         log = "warn";
@@ -51,13 +65,45 @@ in {
     };
 
     # DynamicUser can't own the sops file.
-    systemd.services.continuwuity.serviceConfig.LoadCredential = [
-      "turn_secret:${config.sops.secrets."turn_shared_secret".path}"
-      "smtp_uri:${config.sops.secrets."continuwuity_smtp_uri".path}"
-    ];
+    systemd.services.continuwuity.serviceConfig = {
+      LoadCredential = [
+        "turn_secret:${config.sops.secrets."turn_shared_secret".path}"
+        "smtp_uri:${config.sops.secrets."continuwuity_smtp_uri".path}"
+      ];
+      EnvironmentFile = config.sops.templates."continuwuity-antispam.env".path;
+    };
 
-    # Otherwise it falls through to the personal site's catch-all location.
-    services.nginx.virtualHosts."mistyttm.dev".locations."= /.well-known/matrix/support".proxyPass = "http://127.0.0.1:${toString continuwuityPort}";
+    systemd.services.continuwuity-media-cleanup = {
+      description = "Prune Continuwuity's remote media cache";
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.systemd}/bin/systemctl kill --kill-whom=main --signal=SIGUSR2 continuwuity.service";
+      };
+    };
+    systemd.timers.continuwuity-media-cleanup = {
+      wantedBy = ["timers.target"];
+      timerConfig = {
+        OnCalendar = "weekly";
+        Persistent = true;
+        RandomizedDelaySec = "1h";
+      };
+    };
+
+    # These otherwise fall through to the personal site's catch-all location.
+    services.nginx.virtualHosts."mistyttm.dev".locations = {
+      "= /.well-known/matrix/support".proxyPass = "http://127.0.0.1:${toString continuwuityPort}";
+      # Account management / OAuth pages (sign out devices, etc.).
+      "^~ /_continuwuity/" = {
+        proxyPass = "http://127.0.0.1:${toString continuwuityPort}";
+        extraConfig = ''
+          proxy_set_header Host $host;
+          proxy_set_header X-Forwarded-For $remote_addr;
+          proxy_set_header X-Forwarded-Proto $scheme;
+        '';
+      };
+      # Scraped over WireGuard only; no metrics token is set.
+      "= /_continuwuity/metrics".return = "404";
+    };
 
     # Same WireGuard address/port thekennel scraped Synapse on.
     services.nginx.virtualHosts."continuwuity-metrics" = {
