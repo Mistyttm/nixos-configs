@@ -104,9 +104,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "40c962e04f1b4b9cc9d3c2cbffd353671569e064",
-    "narHash": "sha256-VjVgiw06w0p7noFCoSdJb61D+RtM8mHN+z3WCBzjlGA=",
-    "lastModified": 1796442876,
+    "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
+    "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
+    "lastModified": 1796531898,
     "public": true
   },
   "import-tree": {
@@ -194,9 +194,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "435c4e34a9408a7d07dc9704f92ebea82b17862f",
-    "narHash": "sha256-pXv3E8ei4Hsd1l3NottmyyRiLNwCrBXjzN39jmhu2Ms=",
-    "lastModified": 1796137493,
+    "rev": "acb68df0aab906f1200454e76e7ee0d2447d071a",
+    "narHash": "sha256-rRhyS2CChFzN92stuexJ88aUs2oYT/7KVMqiwCQHZqM=",
+    "lastModified": 1796515603,
     "public": true
   },
   "nixos-hardware": {
