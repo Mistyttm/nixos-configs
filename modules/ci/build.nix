@@ -46,6 +46,7 @@ in {
               ++ steps.maximizeDiskSpace null
               ++ [
                 (steps.installLix [])
+                steps.materializeTack
                 {
                   name = "Evaluate Hydra jobs";
                   id = "eval";
@@ -74,7 +75,7 @@ in {
             steps =
               [steps.checkout]
               ++ steps.maximizeDiskSpace "matrix.arch"
-              ++ [(steps.installLix ["max-jobs = 2"])]
+              ++ [(steps.installLix ["max-jobs = 2"]) steps.materializeTack]
               ++ steps.caches
               ++ [
                 {
@@ -119,7 +120,7 @@ in {
             steps =
               [steps.checkout]
               ++ steps.maximizeDiskSpace "matrix.group.arch"
-              ++ [(steps.installLix ["max-jobs = 2"])]
+              ++ [(steps.installLix ["max-jobs = 2"]) steps.materializeTack]
               ++ steps.caches
               ++ [
                 {

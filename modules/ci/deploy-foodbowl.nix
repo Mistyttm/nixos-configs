@@ -30,6 +30,7 @@ in {
         steps = [
           (steps.checkout // {with_.ref = "\${{ github.event.workflow_run.head_sha || github.sha }}";})
           (steps.installLix [])
+          steps.materializeTack
           {
             name = "Configure SSH";
             shell = "bash";

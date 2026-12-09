@@ -28,6 +28,7 @@ in {
           steps.checkout
           steps.configureGit
           (steps.installLix [])
+          steps.materializeTack
           {
             name = "Regenerate workflows";
             run = ''

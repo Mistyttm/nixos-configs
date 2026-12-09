@@ -25,6 +25,7 @@
     })
     steps.configureGit
     (steps.installLix config.doggate.ci.allCoresNixConfig)
+    steps.materializeTack
     steps.magicNixCache
     # build.sh pushes only after a successful build.
     (lib.recursiveUpdate steps.cachix {with_.skipPush = true;})

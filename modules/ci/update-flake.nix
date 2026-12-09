@@ -50,6 +50,7 @@ in {
           (steps.checkout // {with_.token = "\${{ secrets.GITHUB_TOKEN }}";})
           steps.configureGit
           (steps.installLix config.doggate.ci.allCoresNixConfig)
+          steps.materializeTack
           steps.magicNixCache
           {
             name = "Update tack pins";

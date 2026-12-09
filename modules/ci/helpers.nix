@@ -95,6 +95,12 @@
         with_.extra_nix_config = lib.concatStringsSep "\n" ([config.doggate.ci.nixConfig] ++ extra) + "\n";
       };
 
+      # Pins with tack `patches` evaluate from a patched tree that must already be in the store.
+      materializeTack = {
+        name = "Materialize patched tack pins";
+        run = "nix-build .tack -A _patched --no-out-link";
+      };
+
       magicNixCache = {
         name = "Enable Magic Nix Cache";
         uses = "DeterminateSystems/magic-nix-cache-action@v14";

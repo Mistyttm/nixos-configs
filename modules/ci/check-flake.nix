@@ -24,6 +24,7 @@ in {
           steps = [
             steps.checkout
             (steps.installLix [])
+            steps.materializeTack
             {
               name = "Regenerate pins.toml and diff";
               env.GITHUB_TOKEN = "\${{ secrets.GITHUB_TOKEN }}";
@@ -37,6 +38,7 @@ in {
           steps = [
             steps.checkout
             (steps.installLix [])
+            steps.materializeTack
             {
               name = "Regenerate workflows and diff";
               run = script "workflows-sync";

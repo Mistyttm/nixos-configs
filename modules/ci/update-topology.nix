@@ -25,6 +25,7 @@ in {
           steps.checkout
           steps.configureGit
           (steps.installLix config.doggate.ci.allCoresNixConfig)
+          steps.materializeTack
           steps.magicNixCache
           {
             name = "Build topology diagrams";

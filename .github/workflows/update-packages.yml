@@ -28,6 +28,8 @@ jobs:
             cores = 0
             substitute = true
             builders =
+      - name: Materialize patched tack pins
+        run: nix-build .tack -A _patched --no-out-link
       - name: Enable Magic Nix Cache
         uses: DeterminateSystems/magic-nix-cache-action@v14
         with:
@@ -189,6 +191,8 @@ jobs:
             cores = 0
             substitute = true
             builders =
+      - name: Materialize patched tack pins
+        run: nix-build .tack -A _patched --no-out-link
       - name: Enable Magic Nix Cache
         uses: DeterminateSystems/magic-nix-cache-action@v14
         with:
