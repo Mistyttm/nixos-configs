@@ -98,6 +98,7 @@ group = "system"
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
 group = "core"
+patches = ["https://github.com/NixOS/nixpkgs/pull/578423"]
 
 [inputs.plasma-manager]
 url = "github:nix-community/plasma-manager"

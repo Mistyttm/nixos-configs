@@ -10,6 +10,10 @@
     nixpkgs = {
       url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
       group = "core";
+      patches = [
+        # wtforms 3.2.1 -> 3.3.2; flask-wtf 1.3.0 (wizarr) is marked broken without it.
+        "https://github.com/NixOS/nixpkgs/pull/578423"
+      ];
     };
 
     flake-file = {
