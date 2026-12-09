@@ -55,5 +55,7 @@
   perSystem = {pkgs, ...}: {
     packages.write-tack = config.flake-file.apps.write-tack pkgs;
     packages.write-lock = config.flake-file.apps.write-lock pkgs;
+    # the pinned tack, for CI steps like `tack init --resolver`
+    packages.tack = config.flake-file.tack.package pkgs;
   };
 }
