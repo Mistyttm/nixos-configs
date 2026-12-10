@@ -167,9 +167,9 @@
     "type": "github",
     "owner": "Infinidoge",
     "repo": "nix-minecraft",
-    "rev": "3faa3c19b197ed0267520899aafe06620d64ce9a",
-    "narHash": "sha256-YqiTf8ZCDUiDVhuApVrwHwYdXGJ4eLxSJl4NTqZGaUk=",
-    "lastModified": 1796813649,
+    "rev": "0a180b95c03cb7d00129cd553a20e40eb0468663",
+    "narHash": "sha256-To6q13BgKd+gaqgvA7wIfqDdT4SLa9mHpbeyT1y08fo=",
+    "lastModified": 1796911621,
     "public": true
   },
   "nix-topology": {
@@ -279,9 +279,9 @@
     "type": "github",
     "owner": "Maroka-chan",
     "repo": "VPN-Confinement",
-    "rev": "eeab5446fdbba273905da915805db665524abda6",
-    "narHash": "sha256-AwEm7+NWkEgyZsKLlR3a0qU/V0uIirwCuxSLpmAiufA=",
-    "lastModified": 1794523109,
+    "rev": "9c8927688edfd45cc5edfca053e78a5342eca67f",
+    "narHash": "sha256-dWoLXRTRMr7qaKE5wK+sHVZRA8r8BK0rVP6tJAQeu1I=",
+    "lastModified": 1796859621,
     "public": true
   }
 }
