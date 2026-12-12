@@ -355,7 +355,7 @@ diff --git a/pkgs/development/python-modules/wtforms-sqlalchemy/default.nix b/pk
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -23219,7 +23219,7 @@
+@@ -23231,7 +23231,7 @@
  
    wtforms-sqlalchemy = callPackage ../development/python-modules/wtforms-sqlalchemy { };
  
