@@ -32,9 +32,9 @@
     "type": "github",
     "owner": "chaotic-cx",
     "repo": "nyx",
-    "rev": "5c80743f09da39469e63f5e316be941a6b4924b1",
-    "narHash": "sha256-stG08EsIQBo7yJj/J7qzgkSK3WbW/Oi83cONwOjLovI=",
-    "lastModified": 1797014664,
+    "rev": "ea6ec36230d01c5d8021eac4674725934b6b3a3f",
+    "narHash": "sha256-4HSitFR4ogFpuH7rBaMJwCijNMLd9iZqGRz4xM6LNSY=",
+    "lastModified": 1797178274,
     "public": true
   },
   "devshell": {
@@ -95,9 +95,9 @@
     "type": "github",
     "owner": "Slush97",
     "repo": "grimoire",
-    "rev": "9e27b819b279bcf69e401f413d2437c342eb8f21",
-    "narHash": "sha256-xozMjGXGRAocjYwr9TmdlG9F05ns4hTSvJ370cCtYeo=",
-    "lastModified": 1796011993,
+    "rev": "a31896fb1763b7cbd9b0593e88c783c0fac5a0f2",
+    "narHash": "sha256-cN/65xefrc+AC6rYByvUtuUuSQMdxiyYP6mi0MiINs8=",
+    "lastModified": 1797156448,
     "public": true
   },
   "home-manager": {
@@ -122,9 +122,9 @@
     "type": "github",
     "owner": "Jovian-Experiments",
     "repo": "Jovian-NixOS",
-    "rev": "558ff86ad63378942220ab0bc22b520e31857ee6",
-    "narHash": "sha256-7CM48KpIoCOfzi3/eutcp96hvusEwA3pM/JiD7sOd88=",
-    "lastModified": 1796462561,
+    "rev": "835a406a23c6d9a487359ea4133d74f3f0a5c75e",
+    "narHash": "sha256-SGCdOnbP+OT2OmoBuYzdJ1xe9XX4frwxwva0lqvwJuY=",
+    "lastModified": 1797147384,
     "public": true
   },
   "laminix": {
@@ -149,9 +149,9 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "25715fe8483d0eb539599056aebcad2125c2b7de",
-    "narHash": "sha256-vNfYIau/npSHA8NRGLQ+1ORrXh/FVRkg6ZlJc5gD4lA=",
-    "lastModified": 1797066563,
+    "rev": "6ee6809bdeb4bd0d6692c2f5cbb33f4846528edf",
+    "narHash": "sha256-uwd6I8MvvfeJkV25SmemOYOtvr/hP6MgiF80Zs6dubg=",
+    "lastModified": 1797145849,
     "public": true
   },
   "nix-index-database": {
@@ -185,9 +185,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-vscode-extensions",
-    "rev": "7ad8230bdaaf3d3b832006b679c01c127a4754df",
-    "narHash": "sha256-610q1xEx3qhA7zS9fHoA6fFZYQXsH7Z+xQqKq8WFIiw=",
-    "lastModified": 1797085304,
+    "rev": "f3bbb9a85e4e179dd293f8be57fa9aef230151cf",
+    "narHash": "sha256-8lC7A23r1oMKDmWSPeJM7HB/zIAYG+CRub7gHt1gcNw=",
+    "lastModified": 1797165976,
     "public": true
   },
   "nix-wrapper-modules": {
@@ -234,18 +234,18 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "plasma-manager",
-    "rev": "a19a2a029fa180911bd89c554dca1616e10f4c1d",
-    "narHash": "sha256-jZhZkzAwc7f3exzcTDJWP2WCAchCv0iNC3UF/QsahdQ=",
-    "lastModified": 1785762349,
+    "rev": "d6a5bbf2124e734318b295fc6ed482611bf210dc",
+    "narHash": "sha256-Z0iM55+w5aV4in4HWxaW59f2GmDpcpD6imwwUJmgbzg=",
+    "lastModified": 1797184887,
     "public": true
   },
   "sable-next": {
     "type": "github",
     "owner": "SableClient",
     "repo": "sable-next",
-    "rev": "ae4487b9340ebd73feb0623ab6504c46521aec0b",
-    "narHash": "sha256-DlVXlzac58l8kvbQpItkvKyACF/cGs1IEqs7koQai9w=",
-    "lastModified": 1797050059,
+    "rev": "451209ba2b12c7e497f0eb7630043222286ac542",
+    "narHash": "sha256-Ta7r2aBgwPhFR87eLn4jtYqfBmQnCnuE4+7FnhtysJc=",
+    "lastModified": 1797106446,
     "public": true
   },
   "skwd-wall": {
