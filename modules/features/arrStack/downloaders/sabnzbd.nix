@@ -93,111 +93,42 @@
           log_backups = 5;
         };
 
-        servers = {
-          "aunews.frugalusenet.com" = {
-            name = "aunews.frugalusenet.com";
-            displayname = "aunews.frugalusenet.com";
-            host = "aunews.frugalusenet.com";
-            port = 563;
-            timeout = 60;
-            username = "Misty_TTM";
-            # Password moved to sops-nix
-            connections = 190;
-            ssl = true;
-            ssl_verify = 2;
-            ssl_ciphers = "";
-            enable = true;
-            required = false;
-            optional = false;
-            retention = 0;
-            expire_date = "";
-            quota = "";
-            usage_at_start = 0;
+        servers = let
+          frugal = host: extra:
+            {
+              name = host;
+              displayname = host;
+              inherit host;
+              port = 563;
+              timeout = 60;
+              username = "misty_ttm";
+              ssl = true;
+              ssl_verify = 2;
+              enable = true;
+              required = false;
+              optional = false;
+            }
+            // extra;
+          # Explicitly disabled: allowConfigWrite merges the old runtime ini, so deleting isn't enough
+          disabled = host: frugal host {enable = false;};
+        in {
+          "aunews.frugalusenet.com" = frugal "aunews.frugalusenet.com" {
+            connections = 75;
             priority = 0;
-            notes = "";
           };
-          "eunews.frugalusenet.com" = {
-            name = "eunews.frugalusenet.com";
-            displayname = "eunews.frugalusenet.com";
-            host = "eunews.frugalusenet.com";
-            port = 563;
-            timeout = 60;
-            username = "Misty_TTM";
-            # Password moved to sops-nix
-            connections = 90;
-            ssl = true;
-            ssl_verify = 3;
-            ssl_ciphers = "";
-            enable = true;
-            required = false;
-            optional = false;
-            retention = 0;
-            expire_date = "";
-            quota = "";
-            usage_at_start = 0;
-            priority = 1;
-            notes = "";
-          };
-          "news.frugalusenet.com" = {
-            name = "news.frugalusenet.com";
-            displayname = "news.frugalusenet.com";
-            host = "news.frugalusenet.com";
-            port = 563;
-            timeout = 60;
-            username = "Misty_TTM";
-            connections = 90;
-            ssl = true;
-            ssl_verify = 2;
-            enable = true;
-            required = false;
-            optional = false;
+          "news.frugalusenet.com" = frugal "news.frugalusenet.com" {
+            connections = 30;
             priority = 1;
           };
-          "newswest.frugalusenet.com" = {
-            name = "newswest.frugalusenet.com";
-            displayname = "newswest.frugalusenet.com";
-            host = "newswest.frugalusenet.com";
-            port = 563;
-            timeout = 60;
-            username = "Misty_TTM";
-            connections = 90;
-            ssl = true;
-            ssl_verify = 2;
-            enable = true;
-            required = false;
-            optional = false;
-            priority = 1;
+          # Separate backbone, 50 connection / 1TB per month cap
+          "bonus.frugalusenet.com" = frugal "bonus.frugalusenet.com" {
+            connections = 20;
+            priority = 2;
           };
-          "sanews.frugalusenet.com" = {
-            name = "sanews.frugalusenet.com";
-            displayname = "sanews.frugalusenet.com";
-            host = "sanews.frugalusenet.com";
-            port = 563;
-            timeout = 60;
-            username = "Misty_TTM";
-            connections = 190;
-            ssl = true;
-            ssl_verify = 2;
-            enable = true;
-            required = false;
-            optional = false;
-            priority = 1;
-          };
-          "asnews.frugalusenet.com" = {
-            name = "asnews.frugalusenet.com";
-            displayname = "asnews.frugalusenet.com";
-            host = "asnews.frugalusenet.com";
-            port = 563;
-            timeout = 60;
-            username = "Misty_TTM";
-            connections = 190;
-            ssl = true;
-            ssl_verify = 2;
-            enable = true;
-            required = false;
-            optional = false;
-            priority = 1;
-          };
+          "eunews.frugalusenet.com" = disabled "eunews.frugalusenet.com";
+          "newswest.frugalusenet.com" = disabled "newswest.frugalusenet.com";
+          "sanews.frugalusenet.com" = disabled "sanews.frugalusenet.com";
+          "asnews.frugalusenet.com" = disabled "asnews.frugalusenet.com";
         };
 
         categories = {
