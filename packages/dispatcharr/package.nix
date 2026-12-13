@@ -39,8 +39,6 @@ in
     version = "0.34.1";
     pyproject = false;
 
-    __structuredAttrs = true;
-
     src = fetchFromGitHub {
       owner = "Dispatcharr";
       repo = "Dispatcharr";

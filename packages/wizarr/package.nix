@@ -17,8 +17,6 @@ in
     # Upstream's pyproject.toml has no build backend; it's run from a source checkout (see their Dockerfile), so install the tree as-is.
     pyproject = false;
 
-    __structuredAttrs = true;
-
     src = fetchFromGitHub {
       owner = "Wizarrrr";
       repo = "wizarr";
