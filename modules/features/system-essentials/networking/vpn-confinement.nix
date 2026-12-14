@@ -125,8 +125,10 @@
       # LAN allowed to reach the confined services' WebUIs
       accessibleFrom = [
         "192.168.0.0/24"
-
-        "10.100.0.0/24"
+        # WireGuard admin devices only (puppylaptop, puppypc, puppyphone), not thedogpark
+        "10.100.0.3/32"
+        "10.100.0.4/32"
+        "10.100.0.5/32"
       ];
 
       portMappings = [

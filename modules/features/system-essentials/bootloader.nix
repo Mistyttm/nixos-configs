@@ -5,12 +5,6 @@
     ...
   }: {
     boot = {
-      kernel = {
-        sysctl = {
-          "net.ipv4.ip_forward" = lib.mkDefault 1;
-        };
-      };
-
       extraModprobeConfig = ''
         options binder_linux devices="binder,hwbinder,vndbinder"
       '';
