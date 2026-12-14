@@ -32,28 +32,66 @@
       };
       ssh.hardened = true;
       crowdsec = {
-        enable = false;
+        enable = true;
         console.enable = true;
         homepage.enable = true;
         trustedHttpRoutes = {
-          "mistyttm.dev" = ["/_matrix/" "/_synapse/client/"];
           "jellyfin.mistyttm.dev" = ["/"];
           "seerr.mistyttm.dev" = ["/"];
-          "discord-media.mistyttm.dev" = ["/"];
         };
-        notFoundHttpRoutes = {
+        # API clients get 4xx back all the time: Matrix clients and federating
+        # servers, Jellyfin clients asking for artwork that doesn't exist.
+        ignoredHttpRoutes = {
+          "jellyfin.mistyttm.dev" = [
+            "/Items/"
+            "/Users/"
+            "/UserItems/"
+            "/UserImage"
+            "/UserFavoriteItems/"
+            "/UserViews"
+            "/Videos/"
+            "/Audio/"
+            "/Artists"
+            "/Genres"
+            "/MusicGenres"
+            "/Studios"
+            "/Persons"
+            "/Shows/"
+            "/Movies/"
+            "/Trailers"
+            "/Playlists"
+            "/Collections"
+            "/Library/"
+            "/LiveTv/"
+            "/Sessions"
+            "/PlayingItems/"
+            "/DisplayPreferences/"
+            "/QuickConnect/"
+            "/Search/"
+            "/System/"
+            "/Branding/"
+            "/Localization/"
+            "/MediaSegments/"
+            "/SyncPlay/"
+            "/FallbackFont/"
+            "/GetUtcTime"
+            "/ClientLog/"
+            "/socket"
+            "/web/"
+          ];
           "mistyttm.dev" = [
-            "/_matrix/client/v1/media/"
-            "/_matrix/media/"
-            "/_matrix/client/unstable/org.matrix.msc2965/"
-            # Routine capability probes/lookups that 404 on a normal Synapse
-            "/_matrix/client/v3/room_keys/"
-            "/_matrix/client/v3/user/"
-            "/_matrix/client/unstable/org.matrix.msc3575/"
-            "/_matrix/client/unstable/org.matrix.simplified_msc3575/"
-            "/_matrix/client/unstable/org.matrix.msc3814.v1/"
+            "/_matrix/"
+            "/_synapse/client/"
+            "/_continuwuity/"
+            "/.well-known/matrix/"
+            "/livekit/"
           ];
         };
+        # Alert-only until `cscli alerts list` shows no false positives.
+        simulatedScenarios = [
+          "crowdsecurity/http-probing"
+          "crowdsecurity/http-crawl-non_statics"
+        ];
         trustedIps = ["10.100.0.0/24"];
       };
     };

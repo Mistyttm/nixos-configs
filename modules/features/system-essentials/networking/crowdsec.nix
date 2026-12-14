@@ -33,12 +33,13 @@
       )
       cfg.trustedHttpRoutes);
 
-    notFoundRoutesExpr = lib.concatStringsSep " || " (lib.mapAttrsToList (
+    # Case-insensitive: Jellyfin clients mix /Items and /items.
+    ignoredRoutesExpr = lib.concatStringsSep " || " (lib.mapAttrsToList (
         host: prefixes: "(evt.Meta.target_fqdn == '${host}' && (${
-          lib.concatMapStringsSep " || " (p: "evt.Meta.http_path startsWith '${p}'") prefixes
+          lib.concatMapStringsSep " || " (p: "Lower(evt.Meta.http_path) startsWith '${lib.toLower p}'") prefixes
         }))"
       )
-      cfg.notFoundHttpRoutes);
+      cfg.ignoredHttpRoutes);
   in {
     options.doggate.crowdsec = {
       enable = lib.mkEnableOption ''
@@ -49,8 +50,7 @@
 
       lapiPort = lib.mkOption {
         type = lib.types.port;
-        # Upstream default is 8080, which collides with the personal site's
-        # Vite server on thedogpark.
+        # Upstream default is 8080, which collides with other services on thedogpark.
         default = 8180;
         description = "Port the local CrowdSec API listens on.";
       };
@@ -69,18 +69,29 @@
         '';
       };
 
-      notFoundHttpRoutes = lib.mkOption {
+      ignoredHttpRoutes = lib.mkOption {
         type = lib.types.attrsOf (lib.types.listOf lib.types.str);
         default = {};
         example = {
-          "example.com" = ["/_matrix/client/v1/media/" "/_matrix/media/"];
+          "example.com" = ["/_matrix/"];
         };
         description = ''
-          nginx vhosts mapped to path prefixes whose 404 responses CrowdSec
-          ignores. For apps where a 404 is routine client behaviour (Matrix
-          remote media that can't be fetched, unstable feature probes), so a
-          single page load can't trip http-probing. Keep these narrow: probing
-          anywhere else on the vhost still counts.
+          nginx vhosts mapped to path prefixes CrowdSec ignores whatever the
+          response status. For authenticated APIs whose clients routinely get
+          400/403/404 back (Matrix client and federation APIs), which
+          http-probing would otherwise read as scanning. Matched
+          case-insensitively. Scanners probing any other path on the vhost are
+          still caught.
+        '';
+      };
+
+      simulatedScenarios = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        default = [];
+        example = ["crowdsecurity/http-probing"];
+        description = ''
+          Scenarios that only raise alerts (`cscli alerts list`) without
+          banning. For trialling noisy scenarios before enforcing them.
         '';
       };
 
@@ -143,6 +154,12 @@
 
             profiles = map mkBanProfile ["Ip" "Range"];
 
+            # With global simulation off, `exclusions` lists the simulated scenarios.
+            simulation = {
+              simulation = false;
+              exclusions = cfg.simulatedScenarios;
+            };
+
             # Self-hosted apps (Matrix media, Jellyfin posters, Seerr's API)
             # burst extensionless requests that http-crawl-non_statics reads as
             # crawling. Only non-error responses on trusted routes are dropped,
@@ -158,16 +175,13 @@
                   ];
                 };
               }
-              # A Matrix client opening a room 404s on every avatar it can't
-              # fetch from a remote server plus the MSC2965 auth_issuer probe,
-              # which is enough on its own to trip http-probing.
-              ++ lib.optional (nginxEnabled && cfg.notFoundHttpRoutes != {}) {
-                name = "doggate/not-found-http-routes";
-                description = "Ignore routine 404s on app routes";
+              ++ lib.optional (nginxEnabled && cfg.ignoredHttpRoutes != {}) {
+                name = "doggate/ignored-http-routes";
+                description = "Ignore all requests to API routes";
                 whitelist = {
-                  reason = "Expected 404s from self-hosted app clients";
+                  reason = "Self-hosted API traffic";
                   expression = [
-                    "evt.Meta.service == 'http' && evt.Meta.http_status == '404' && (${notFoundRoutesExpr})"
+                    "evt.Meta.service == 'http' && (${ignoredRoutesExpr})"
                   ];
                 };
               }
