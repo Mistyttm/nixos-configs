@@ -34,10 +34,64 @@ creation_rules:
     - age:
       - *admin_misty
       - *foodbowl
-  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+  # Per-host WireGuard private keys: only the admin key and that host.
+  - path_regex: secrets/wireguard-puppypc\.yaml$
+    key_groups:
+    - age:
+      - *admin_misty
+  - path_regex: secrets/wireguard-puppylaptop\.yaml$
+    key_groups:
+    - age:
+      - *admin_misty
+  - path_regex: secrets/wireguard-thedogpark\.yaml$
+    key_groups:
+    - age:
+      - *admin_misty
+      - *server_mistyttmdev
+  - path_regex: secrets/wireguard-thekennel\.yaml$
+    key_groups:
+    - age:
+      - *admin_misty
+      - *server_kennel
+  - path_regex: secrets/wireguard-foodbowl\.yaml$
+    key_groups:
+    - age:
+      - *admin_misty
+      - *foodbowl
+  # Home network, NAS and media stack: thekennel only.
+  - path_regex: secrets/(mikrotik|qnap|protonvpn|media|sabnzbd|adguard)\.yaml$
+    key_groups:
+    - age:
+      - *admin_misty
+      - *server_kennel
+  # Matrix stack: thedogpark only.
+  - path_regex: secrets/(synapse|coturn)\.yaml$
+    key_groups:
+    - age:
+      - *admin_misty
+      - *server_mistyttmdev
+  # Shared between thedogpark and thekennel.
+  - path_regex: secrets/(crowdsec|fail2ban|matrix-alertmanager)\.yaml$
+    key_groups:
+    - age:
+      - *admin_misty
+      - *server_mistyttmdev
+      - *server_kennel
+  - path_regex: secrets/porkbun\.yaml$
+    key_groups:
+    - age:
+      - *admin_misty
+      - *server_mistyttmdev
+      - *foodbowl
+  - path_regex: secrets/github\.yaml$
     key_groups:
     - age:
       - *admin_misty
       - *server_mistyttmdev
       - *server_kennel
       - *foodbowl
+  # Everything else (protondrive, old wireguard.yaml, unused files): admin only.
+  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+    - age:
+      - *admin_misty

@@ -17,16 +17,13 @@
       dynamicEndpointRefreshRestartSeconds = 5;
     };
 
-    # Public key of foodbowl's WireGuard keypair (`wg genkey | tee key | wg pubkey`).
-    # While null, thedogpark does not list foodbowl as a peer.
-
     profiles = {
       # Template profile for puppypc.
       puppypc = {
+        keyName = "puppypc_key";
         allowedUDPPorts = [];
         interfaces.wg0 = {
           ips = ["10.100.0.4/24"];
-          privateKeyFile = config.sops.secrets."puppypc_key".path;
 
           peers = [
             thedogpark
@@ -36,10 +33,10 @@
 
       # Template profile for puppylaptop.
       puppylaptop = {
+        keyName = "laptop_key";
         allowedUDPPorts = [];
         interfaces.wg0 = {
           ips = ["10.100.0.3/24"];
-          privateKeyFile = config.sops.secrets."laptop_key".path;
 
           peers = [
             thedogpark
@@ -49,11 +46,11 @@
 
       # Template profile for thedogpark.
       thedogpark = {
+        keyName = "dogpark_key";
         allowedUDPPorts = [51820];
         interfaces.wg0 = {
           ips = ["10.100.0.1/24"];
           listenPort = 51820;
-          privateKeyFile = config.sops.secrets."dogpark_key".path;
 
           peers = [
             {
@@ -87,10 +84,10 @@
 
       # Raspberry Pi 4 (DNS / AdGuard Home).
       foodbowl = {
+        keyName = "foodbowl_key";
         allowedUDPPorts = [];
         interfaces.wg0 = {
           ips = ["10.100.0.6/24"];
-          privateKeyFile = config.sops.secrets."foodbowl_key".path;
 
           peers = [
             thedogpark
@@ -99,10 +96,10 @@
       };
 
       thekennel = {
+        keyName = "thekennel_key";
         allowedUDPPorts = [];
         interfaces.wg0 = {
           ips = ["10.100.0.2/24"];
-          privateKeyFile = config.sops.secrets."thekennel_key".path;
 
           peers = [
             thedogpark
@@ -146,34 +143,10 @@
         enable = "network";
         enableConfinement = false;
       };
-      sops.secrets."laptop_key" = {
-        sopsFile = self.secrets.wireguard;
-        owner = "root";
-        group = "root";
-      };
-
-      sops.secrets."puppypc_key" = {
-        sopsFile = self.secrets.wireguard;
-        owner = "root";
-        group = "root";
-      };
-
-      sops.secrets."thekennel_key" = {
-        sopsFile = self.secrets.wireguard;
-        owner = "root";
-        group = "root";
-      };
-
-      sops.secrets."dogpark_key" = {
-        sopsFile = self.secrets.wireguard;
-        owner = "root";
-        group = "root";
-      };
-
-      # Only declared on foodbowl so other hosts don't need this key in
-      # secrets/wireguard.yaml before they can activate.
-      sops.secrets."foodbowl_key" = lib.mkIf (selectedProfileName == "foodbowl") {
-        sopsFile = self.secrets.wireguard;
+      # Per-host file, so a host can only decrypt its own key. Falls back to the
+      # shared file until secrets/wireguard-<profile>.yaml exists.
+      sops.secrets.${profile.keyName} = {
+        sopsFile = self.secrets."wireguard-${selectedProfileName}" or self.secrets.wireguard;
         owner = "root";
         group = "root";
       };
@@ -186,6 +159,7 @@
         enable = true;
         interfaces.wg0 = lib.mkMerge [
           (profile.interfaces.wg0 or {})
+          {privateKeyFile = config.sops.secrets.${profile.keyName}.path;}
           cfg.extraInterfaces
         ];
       };
