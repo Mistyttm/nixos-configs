@@ -25,6 +25,7 @@
       loki-server
       matrix-alertmanager-bot
       vpn-confinement
+      motd
     ];
 
     networking.hostName = "thekennel";
@@ -41,6 +42,8 @@
     };
 
     doggate = {
+      # /mnt/media is a NAS automount, left out so logins never wait on it.
+      motd.disks = ["/" "/mnt/localExpansion" "/mnt/homework"];
       nginx = {
         enable = true;
       };
