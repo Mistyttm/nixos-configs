@@ -97,7 +97,7 @@
               iconTasks.launchers = [
                 "applications:firefox.desktop"
                 "preferred://filemanager"
-                "applications:discord.desktop"
+                "applications:com.discord.libdiscord.desktop"
                 "applications:steam.desktop"
                 "applications:kitty.desktop"
                 "applications:code.desktop"
@@ -200,27 +200,6 @@
           };
         }
         {
-          description = "Discord";
-          match = {
-            window-class = {
-              value = "vesktop";
-              type = "substring";
-              match-whole = false;
-            };
-            window-types = ["normal"];
-          };
-          apply = {
-            maxsize = {
-              value = "1080,1888";
-              apply = "force";
-            };
-            position = {
-              value = "0,32";
-              apply = "initially";
-            };
-          };
-        }
-        {
           description = "DaVinci Resolve main window always with titlebar and frame";
           match = {
             window-class = {
@@ -232,6 +211,31 @@
           apply.decorationpolicy = {
             value = "server";
             apply = "force";
+          };
+        }
+        {
+          description = "Discord Phoenix";
+          match.window-class = {
+            value = "com.discord.libdiscord";
+            match-whole = false;
+          };
+          apply = {
+            maximizehoriz = {
+              value = true;
+              apply = "initially";
+            };
+            maximizevert = {
+              value = true;
+              apply = "initially";
+            };
+            position = {
+              value = "5120,36";
+              apply = "initially";
+            };
+            size = {
+              value = "1080,1884";
+              apply = "initially";
+            };
           };
         }
       ];
