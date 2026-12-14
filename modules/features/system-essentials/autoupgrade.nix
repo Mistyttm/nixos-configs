@@ -1,5 +1,19 @@
 {self, ...}: {
-  flake.nixosModules.auto-upgrade = {...}: {
+  flake.nixosModules.auto-upgrade = {
+    config,
+    pkgs,
+    ...
+  }: {
+    # tack's patched pins only exist in the store that built them; build + GC-root them first.
+    systemd.services.nixos-upgrade = {
+      path = [pkgs.jq];
+      serviceConfig.StateDirectory = "nixos-upgrade";
+      preStart = ''
+        src=$(nix flake prefetch --json ${config.system.autoUpgrade.flake} | jq -r .storePath)
+        nix-build "$src/.tack" -A _patched -o /var/lib/nixos-upgrade/tack-patched
+      '';
+    };
+
     system.autoUpgrade = {
       enable = true;
       flake = "github:Mistyttm/nixos-configs/main";

@@ -29,7 +29,7 @@
 
       (pkgs.writeShellApplication {
         name = "rebuild";
-        runtimeInputs = [config.programs.nh.package pkgs.fwupd];
+        runtimeInputs = [config.programs.nh.package config.nix.package pkgs.fwupd];
         text = ''
           echo "==> Checking firmware updates..."
           fwupdmgr refresh --force || true
@@ -39,6 +39,10 @@
           if [ -z "''${NH_FLAKE:-}" ]; then
             echo "rebuild: NH_FLAKE is not set (configure programs.nh.flake for ${config.networking.hostName})"
             exit 1
+          fi
+          # Patched pins only exist in the store that built them; build + GC-root them.
+          if [ -d "$NH_FLAKE/.tack" ]; then
+            nix-build "$NH_FLAKE/.tack" -A _patched -o "$NH_FLAKE/.tack/patched"
           fi
           exec env NH_SHOW_ACTIVATION_LOGS=1 nh os switch -H "${config.networking.hostName}" "$@"
         '';
