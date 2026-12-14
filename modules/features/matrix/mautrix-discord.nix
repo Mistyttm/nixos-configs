@@ -125,7 +125,7 @@
         appservice = {
           address = "http://localhost:8009";
           port = 8009;
-          hostname = "0.0.0.0";
+          hostname = "127.0.0.1";
           database = {
             type = "postgres";
             uri = "postgres:///mautrix-discord?host=/run/postgresql&sslmode=disable";

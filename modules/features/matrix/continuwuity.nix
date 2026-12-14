@@ -95,6 +95,7 @@ in {
       # Account management / OAuth pages (sign out devices, etc.).
       "^~ /_continuwuity/" = {
         proxyPass = "http://127.0.0.1:${toString continuwuityPort}";
+        recommendedProxySettings = false;
         extraConfig = ''
           proxy_set_header Host $host;
           proxy_set_header X-Forwarded-For $remote_addr;

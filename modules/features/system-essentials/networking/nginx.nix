@@ -7,6 +7,8 @@
   }: let
     hostName = config.networking.hostName or "";
 
+    hsts = ''add_header Strict-Transport-Security "max-age=31536000" always;'';
+
     profiles = {
       thekennel = {
         firewallPorts = [
@@ -24,9 +26,11 @@
               }
             ];
 
+            # Passes through the headers thedogpark set instead of overwriting them.
             locations."/" = {
               proxyPass = "http://127.0.0.1:8096";
               proxyWebsockets = true;
+              recommendedProxySettings = false;
               extraConfig = ''
                 proxy_buffering off;
                 proxy_set_header Host $host;
@@ -41,6 +45,7 @@
             locations."/socket" = {
               proxyPass = "http://127.0.0.1:8096";
               proxyWebsockets = true;
+              recommendedProxySettings = false;
               extraConfig = ''
                 proxy_set_header Host $host;
                 proxy_set_header X-Real-IP $http_x_real_ip;
@@ -63,6 +68,8 @@
             locations."/" = {
               proxyPass = "http://127.0.0.1:3000";
               proxyWebsockets = true;
+              # Homepage's allowedHosts was set up against nginx's default Host header.
+              recommendedProxySettings = false;
             };
           };
 
@@ -77,6 +84,8 @@
             locations."/" = {
               proxyPass = "http://127.0.0.1:3000";
               proxyWebsockets = true;
+              # Homepage's allowedHosts was set up against nginx's default Host header.
+              recommendedProxySettings = false;
             };
           };
         };
@@ -121,20 +130,19 @@
           };
         };
 
-        virtualHosts = {
-          "discord-media.mistyttm.dev" = {
-            useACMEHost = "mistyttm.dev";
-            forceSSL = true;
+        # Login endpoints: 6 attempts a minute per client IP, then 429.
+        appendHttpConfig = ''
+          limit_req_zone $binary_remote_addr zone=login:10m rate=6r/m;
+          limit_req_status 429;
+        '';
 
-            locations."/" = {
-              proxyPass = "http://localhost:${toString config.services.mautrix-discord.settings.appservice.port}";
-              extraConfig = ''
-                proxy_set_header Host $host;
-                proxy_set_header X-Real-IP $remote_addr;
-                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-                proxy_set_header X-Forwarded-Proto $scheme;
-              '';
-            };
+        virtualHosts = {
+          # Bare-IP and unknown-Host requests get dropped instead of landing on
+          # whichever vhost nginx sorts first.
+          "_" = {
+            default = true;
+            rejectSSL = true;
+            extraConfig = "return 444;";
           };
 
           "mistyttm.dev" = {
@@ -142,6 +150,14 @@
             useACMEHost = "mistyttm.dev";
 
             listen = [
+              {
+                addr = "0.0.0.0";
+                port = 80;
+              }
+              {
+                addr = "[::]";
+                port = 80;
+              }
               {
                 addr = "0.0.0.0";
                 port = 443;
@@ -165,12 +181,15 @@
             ];
 
             root = "${pkgs.mistyttm-site}";
+            extraConfig = hsts;
 
             # Client-side routes (react-router) all serve index.html.
             locations."/".tryFiles = "$uri /index.html";
 
             locations."~ ^(/_matrix|/_synapse/(client|admin))" = {
               proxyPass = "http://127.0.0.1:8008";
+              # X-Forwarded-For is the client address only, not a client-supplied chain.
+              recommendedProxySettings = false;
               extraConfig = ''
                 proxy_set_header X-Forwarded-For $remote_addr;
                 proxy_set_header X-Forwarded-Proto $scheme;
@@ -211,66 +230,60 @@
               proxyPass = "http://10.100.0.2:8097";
               proxyWebsockets = true;
               extraConfig = ''
-                proxy_set_header Host $host;
-                proxy_set_header X-Real-IP $remote_addr;
-                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-                proxy_set_header X-Forwarded-Proto $scheme;
-                proxy_set_header X-Forwarded-Host $http_host;
                 proxy_buffering off;
                 proxy_set_header Range $http_range;
                 proxy_set_header If-Range $http_if_range;
+                ${hsts}
                 add_header X-Frame-Options "SAMEORIGIN" always;
                 add_header X-Content-Type-Options "nosniff" always;
-                add_header X-XSS-Protection "1; mode=block" always;
-                add_header Permissions-Policy "...";
-                add_header Content-Security-Policy "...";
                 client_max_body_size 20M;
+              '';
+            };
+
+            # Case-insensitive: some clients lowercase the path.
+            locations."~* ^/Users/AuthenticateByName" = {
+              proxyPass = "http://10.100.0.2:8097";
+              extraConfig = ''
+                limit_req zone=login burst=6 nodelay;
+                ${hsts}
               '';
             };
 
             locations."/socket" = {
               proxyPass = "http://10.100.0.2:8097";
               proxyWebsockets = true;
-              extraConfig = ''
-                proxy_set_header Host $host;
-                proxy_set_header X-Real-IP $remote_addr;
-                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-                proxy_set_header X-Forwarded-Proto $scheme;
-                proxy_set_header X-Forwarded-Host $http_host;
-              '';
             };
           };
+
           "seerr.mistyttm.dev" = {
             useACMEHost = "seerr.mistyttm.dev";
             forceSSL = true;
+            extraConfig = hsts;
 
             locations."/" = {
               proxyPass = "http://10.100.0.2:5055";
               proxyWebsockets = true;
               extraConfig = ''
-                proxy_set_header Host $host;
-                proxy_set_header X-Real-IP $remote_addr;
-                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-                proxy_set_header X-Forwarded-Proto $scheme;
-                proxy_set_header X-Forwarded-Host $http_host;
                 proxy_buffering off;
               '';
             };
+
+            locations."~ ^/api/v1/auth/(local|jellyfin|plex)" = {
+              proxyPass = "http://10.100.0.2:5055";
+              extraConfig = ''
+                limit_req zone=login burst=6 nodelay;
+              '';
+            };
           };
+
           "wizarr.mistyttm.dev" = {
             useACMEHost = "wizarr.mistyttm.dev";
             forceSSL = true;
+            extraConfig = hsts;
 
             locations."/" = {
               proxyPass = "http://10.100.0.2:5690";
               proxyWebsockets = true;
-              extraConfig = ''
-                proxy_set_header Host $host;
-                proxy_set_header X-Real-IP $remote_addr;
-                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-                proxy_set_header X-Forwarded-Proto $scheme;
-                proxy_set_header X-Forwarded-Host $http_host;
-              '';
             };
           };
         };
@@ -293,8 +306,9 @@
 
       services.nginx = {
         enable = true;
-        # recommendedProxySettings = true;
+        recommendedProxySettings = true;
         recommendedTlsSettings = true;
+        appendHttpConfig = profile.appendHttpConfig or "";
         virtualHosts = profile.virtualHosts;
         statusPage = true;
       };
