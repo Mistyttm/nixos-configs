@@ -23,6 +23,7 @@
         direnv
         # protonmail
         plasmaManager
+        discord
       ];
 
       gpg = {

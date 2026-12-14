@@ -97,7 +97,7 @@
               iconTasks.launchers = [
                 "applications:firefox.desktop"
                 "preferred://filemanager"
-                "applications:vesktop.desktop"
+                "applications:discord.desktop"
                 "applications:steam.desktop"
                 "applications:kitty.desktop"
                 "applications:code.desktop"

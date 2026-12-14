@@ -30,6 +30,7 @@
         protonDrive
         plasma
         plasmaManager
+        discord
       ];
 
       # Dock on the second monitor as well as the primary.

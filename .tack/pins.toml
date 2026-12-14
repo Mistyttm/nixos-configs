@@ -91,6 +91,10 @@ group = "desktop"
 url = "github:nix-community/nix-wrapper-modules"
 group = "core"
 
+[inputs.nixcord]
+url = "github:4evy/nixcord"
+group = "desktop"
+
 [inputs.nixos-hardware]
 url = "github:NixOS/nixos-hardware"
 group = "system"

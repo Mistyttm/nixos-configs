@@ -18,7 +18,6 @@
       teams-for-linux
       python3
       nil
-      vesktop
       heroic
       gimp
       qbittorrent
