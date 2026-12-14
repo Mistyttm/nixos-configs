@@ -1,4 +1,9 @@
-{self, ...}: {
+{self, ...}: let
+  relayPorts = {
+    from = 50000;
+    to = 50200;
+  };
+in {
   flake.nixosModules.coturn = {config, ...}: {
     lantian.harden.coturn = {
       enable = "network";
@@ -16,8 +21,10 @@
       static-auth-secret-file = config.sops.secrets."turn_secret".path;
       realm = "mistyttm.dev";
       no-tcp-relay = true;
+      min-port = relayPorts.from;
+      max-port = relayPorts.to;
       cert = "/var/lib/acme/mistyttm.dev/fullchain.pem";
-      pkey = "/var/lib/acme/mistyttmm.dev/key.pem";
+      pkey = "/var/lib/acme/mistyttm.dev/key.pem";
       extraConfig = ''
         denied-peer-ip=10.0.0.0-10.255.255.255
         denied-peer-ip=192.168.0.0-192.168.255.255
@@ -41,6 +48,12 @@
         user-quota=12
         total-quota=1200
       '';
+    };
+
+    networking.firewall = {
+      allowedTCPPorts = [3478 5349];
+      allowedUDPPorts = [3478 5349];
+      allowedUDPPortRanges = [relayPorts];
     };
   };
 }

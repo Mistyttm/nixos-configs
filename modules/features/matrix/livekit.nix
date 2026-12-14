@@ -2,7 +2,7 @@
   livekitPort = 7880;
   livekitTcpPort = 7881;
   jwtPort = 8081;
-  # Below coturn's relay range (49152-65535) so the two never fight over a port.
+  # Kept clear of coturn's relay range (50000-50200).
   rtcPorts = {
     from = 47000;
     to = 47999;
