@@ -2,6 +2,7 @@
   flake.nixosModules.nginx = {
     lib,
     config,
+    pkgs,
     ...
   }: let
     hostName = config.networking.hostName or "";
@@ -163,7 +164,10 @@
               }
             ];
 
-            locations."/".proxyPass = "http://localhost:8080/";
+            root = "${pkgs.mistyttm-site}";
+
+            # Client-side routes (react-router) all serve index.html.
+            locations."/".tryFiles = "$uri /index.html";
 
             locations."~ ^(/_matrix|/_synapse/(client|admin))" = {
               proxyPass = "http://127.0.0.1:8008";

@@ -23,7 +23,6 @@
         "draupnir.service"
         "livekit.service"
         "lk-jwt-service.service"
-        "mistyttmpersonalsite.service"
         "acme-mistyttm.dev.service"
         "acme-jellyfin.mistyttm.dev.service"
       ];
