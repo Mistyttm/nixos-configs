@@ -44,6 +44,7 @@ creation_rules:
     key_groups:
     - age:
       - *admin_misty
+      - *laptop
   - path_regex: secrets/wireguard-thedogpark\.yaml$
     key_groups:
     - age:
