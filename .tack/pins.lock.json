@@ -105,9 +105,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "e07373d2912055ee814b53067971ab098ac153d6",
-    "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
-    "lastModified": 1797138132,
+    "rev": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
+    "narHash": "sha256-T/W6s4fheYYbXMl5tEBDze285vLfC+EenwV7xyW8bRU=",
+    "lastModified": 1797319809,
     "public": true
   },
   "import-tree": {
@@ -195,9 +195,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "7883c429e1e74337a9c7ff6b6faf417064b4b89e",
-    "narHash": "sha256-CDnqy7SmyAzZdzgSt9Bud0O9ISxVJtiyAtX33EpET0k=",
-    "lastModified": 1797199512,
+    "rev": "34433c435e5612dd8f1fdf1479cd8050950b4714",
+    "narHash": "sha256-RsXfeHvnVUZ9XQQvyZPno2/OpIA8uoZCo6k/rZ9YEd0=",
+    "lastModified": 1797282968,
     "public": true
   },
   "nixcord": {
