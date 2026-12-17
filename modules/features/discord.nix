@@ -37,6 +37,7 @@
         read-all.enable = true;
         send-timestamps.enable = true;
         show-me-your-name.enable = true;
+        taptap.enable = true;
         # closest matches for vencord plugins sunbird lacks:
         # taptap.enable = true; # messageClickActions
         # no-animations.enable = true; # noTypingAnimation
