@@ -3,7 +3,11 @@
     url = "github:4evy/nixcord";
     group = "desktop";
   };
-  flake.homeModules.discord = {...}: {
+  flake.homeModules.discord = {lib, ...}: let
+    # Equicord-2 is crashing on current Phoenix Canary and has most plugins
+    # unported; flip this to switch the client mod back to Equicord
+    useEquicord = false;
+  in {
     imports = [
       inputs.nixcord.homeModules.nixcord
     ];
@@ -13,17 +17,39 @@
       discord.electron.enable = false;
       discord.phoenix = {
         enable = true;
-        clientMod = "equicord";
+        clientMod =
+          if useEquicord
+          then "equicord"
+          else "sunbird";
       };
+
+      config.plugins.sunbird = lib.mkIf (!useEquicord) {
+        anonymise-file-names.enable = true;
+        call-timer.enable = true;
+        clear-urls.enable = true;
+        fix-embeds.enable = true;
+        new-guild-settings.enable = true;
+        no-blocked-messages.enable = true;
+        no-f1.enable = true;
+        no-telemetry.enable = true;
+        permissions-viewer.enable = true;
+        platform-indicators.enable = true;
+        read-all.enable = true;
+        send-timestamps.enable = true;
+        show-me-your-name.enable = true;
+        # closest matches for vencord plugins sunbird lacks:
+        # taptap.enable = true; # messageClickActions
+        # no-animations.enable = true; # noTypingAnimation
+      };
+
       # converted from the old vesktop/vencord plugin set
-      config.plugins.equicordPhoenix = {
+      config.plugins.equicordPhoenix = lib.mkIf useEquicord {
         accountPanelServerProfile.enable = true;
         anonymiseFileNames.enable = true;
         betterGifPicker.enable = true;
         betterSettings.enable = true;
         callTimer.enable = true;
         clearUrls.enable = true;
-        clientTheme.enable = true;
         crashHandler.enable = true;
         decor.enable = true;
         favoriteEmojiFirst.enable = true;
