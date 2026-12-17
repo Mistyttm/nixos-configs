@@ -1,5 +1,11 @@
 {...}: {
   flake.nixosModules.xdg = {...}: {
+    # Set ZDOTDIR before zsh looks for ~/.zshenv, so HM doesn't need that file
+    programs.zsh.shellInit = ''
+      if [[ -z $ZDOTDIR && -d ''${XDG_CONFIG_HOME:-$HOME/.config}/zsh ]]; then
+        export ZDOTDIR="''${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
+      fi
+    '';
   };
   flake.homeModules.xdg = {config, ...}: {
     home.sessionVariables = {
@@ -31,7 +37,23 @@
       WINEPREFIX = "$HOME/.local/share/wine";
       PYTHON_HISTORY = "$HOME/.local/state/python_history";
       ZDOTDIR = "$HOME/.config/zsh";
+      TRITON_HOME = "$HOME/.cache/triton";
+      CLAUDE_CONFIG_DIR = "$HOME/.config/claude";
+      IPYTHONDIR = "$HOME/.config/ipython";
+      JUPYTER_PLATFORM_DIRS = "1";
+      MAVEN_OPTS = "-Dmaven.repo.local=$HOME/.cache/maven/repository";
+      WGETRC = "$HOME/.config/wgetrc";
+      COPILOT_HOME = "$HOME/.config/copilot";
+      BUN_INSTALL = "$HOME/.local/share/bun";
     };
+
+    # Covers non-interactive wget too, unlike a shell alias
+    xdg.configFile."wgetrc".text = ''
+      hsts-file = ${config.xdg.dataHome}/wget-hsts
+    '';
+
+    # ZDOTDIR is set in /etc/zshenv by the NixOS side of this module
+    home.file.".zshenv".enable = false;
 
     xdg = {
       enable = true;

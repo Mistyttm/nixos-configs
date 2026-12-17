@@ -13,7 +13,6 @@
         enable = true;
       };
       shellAliases = {
-        wget = "wget --hsts-file=$XDG_DATA_HOME/wget-hsts";
         adb = "HOME=$XDG_DATA_HOME/android adb";
         nvidia-settings = "nvidia-settings --config=$XDG_CONFIG_HOME/nvidia/settings";
       };

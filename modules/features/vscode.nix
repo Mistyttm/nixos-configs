@@ -1,5 +1,10 @@
 {...}: {
-  flake.homeModules.vscode = {pkgs, ...}: {
+  flake.homeModules.vscode = {
+    config,
+    lib,
+    pkgs,
+    ...
+  }: {
     programs.vscode = {
       enable = true;
       package = pkgs.vscode.fhs;
@@ -123,7 +128,24 @@
 
           security.workspace.trust.untrustedFiles = "open";
 
-          remote.SSH.remotePlatform."192.168.0.75" = "linux";
+          remote.SSH = {
+            remotePlatform."192.168.0.75" = "linux";
+            # Matched on the exact host typed; no wildcards or variables
+            serverInstallPath = lib.genAttrs [
+              "puppypc"
+              "puppylaptop"
+              "thedogpark"
+              "thekennel"
+              "foodbowl"
+              "mistyttm.dev"
+              "10.100.0.1"
+              "10.100.0.2"
+              "10.100.0.3"
+              "10.100.0.4"
+              "10.100.0.6"
+              "192.168.0.53"
+            ] (_: config.xdg.dataHome);
+          };
 
           sonarlint = {
             analyzerProperties = {};
