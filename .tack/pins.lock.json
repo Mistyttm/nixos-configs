@@ -33,9 +33,9 @@
     "type": "github",
     "owner": "chaotic-cx",
     "repo": "nyx",
-    "rev": "4ed9408a13e986b14298fde73cbbb349a609e740",
-    "narHash": "sha256-OQBH/nreLAL/YwO3zz3xxF2KZMHXGa2u7hvqoZcbPak=",
-    "lastModified": 1797442796,
+    "rev": "48d3d73004276a8eaf66803190eb0d3cb5402b6d",
+    "narHash": "sha256-pj/jIBoEg/phSJ/4GZpKjJKWTGVq4QNjlBM0vR4fJ2o=",
+    "lastModified": 1797521523,
     "public": true
   },
   "devshell": {
@@ -123,9 +123,9 @@
     "type": "github",
     "owner": "Jovian-Experiments",
     "repo": "Jovian-NixOS",
-    "rev": "6745d2b0087e9ad23f5eb309c3244681695d409a",
-    "narHash": "sha256-esWfXv7dCWgXTzc449lqOqjCD29fgSZh0mUKUiI81lA=",
-    "lastModified": 1797490543,
+    "rev": "5df4759b810c8dff90729e635ead9a37a979388e",
+    "narHash": "sha256-sMoC2UO+KWLLKz5pDGG8UV2L4aQ0SDpsj+Q85QPpnTE=",
+    "lastModified": 1797584343,
     "public": true
   },
   "laminix": {
@@ -150,9 +150,9 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "de6ee922814c9708c446f0f8849f4df16917463d",
-    "narHash": "sha256-ZirLEj2iqVsiz/ZiS8iwB35htdojlofaQ7oFRF3Q1ik=",
-    "lastModified": 1797464665,
+    "rev": "a726b8df98985e8b8c4f6a5e962d290e7b4504f2",
+    "narHash": "sha256-713xF54WH/3tfh1OZNmFGyZpcFp6gCp2POXXNAsOvyo=",
+    "lastModified": 1797543684,
     "public": true
   },
   "nix-index-database": {
@@ -186,9 +186,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-vscode-extensions",
-    "rev": "736221d5941a233b0e7b7490846b73a6fd57df41",
-    "narHash": "sha256-eknFKi6LqWDaq52TxazK0S2f/YpR4WhgwlwjM47gI1A=",
-    "lastModified": 1797484970,
+    "rev": "d18274138e145607fb6e1a577fa9b811ad4621ca",
+    "narHash": "sha256-9/XDOwmtAn/OjVTN6x48ntMMOLp/W0ICeB+pcxXTWyg=",
+    "lastModified": 1797569754,
     "public": true
   },
   "nix-wrapper-modules": {
@@ -204,9 +204,9 @@
     "type": "github",
     "owner": "4evy",
     "repo": "nixcord",
-    "rev": "35a85f35f8a0bd99a5a8650059f844759ed69e15",
-    "narHash": "sha256-Zol4FQc92h/ieo9Pao3xMUYaLBCz+E3CjKYz/7UB994=",
-    "lastModified": 1797501969,
+    "rev": "c05feea55809f7ce6305a0e75e54fd6363aba460",
+    "narHash": "sha256-n0WIOj2dMeIwCCOPTpOu+6U9lqnF/C2lv+AVRqrTsyQ=",
+    "lastModified": 1797586267,
     "public": true
   },
   "nixos-hardware": {
@@ -238,9 +238,9 @@
     "type": "github",
     "owner": "SableClient",
     "repo": "sable-next",
-    "rev": "a6f46366a834297185872467f53d670856c3320e",
-    "narHash": "sha256-awOTwJrsUDF9EV008eEnMKVSnM1+k+pHfKMYuOIvWzU=",
-    "lastModified": 1797502875,
+    "rev": "84fa58d173240b786d4966e67d25d07be3534e40",
+    "narHash": "sha256-2EIwq04x2a0u0GHgaDkfyWs64b7grCH3D/GjIDEOHqY=",
+    "lastModified": 1797584303,
     "public": true
   },
   "skwd-wall": {
