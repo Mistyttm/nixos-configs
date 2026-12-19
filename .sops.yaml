@@ -92,6 +92,7 @@ creation_rules:
       - *server_mistyttmdev
       - *server_kennel
       - *foodbowl
+      - *laptop
   # Everything else (protondrive, old wireguard.yaml, unused files): admin only.
   - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
     key_groups:
