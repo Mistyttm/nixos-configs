@@ -27,6 +27,7 @@
     "skwd-wall": "github:liixini/skwd-wall/nix",
     "sops-nix": "github:Mic92/sops-nix",
     "tack": "github:manic-systems/tack",
+    "tangled": "git+https://tangled.org/tangled.org/core",
     "vpn-confinement": "github:Maroka-chan/VPN-Confinement"
   },
   "chaotic": {
@@ -269,6 +270,14 @@
     "narHash": "sha256-t7rEsteYsjubqro0/5aRFT97Ny4NQu4LDlp8VP88oLs=",
     "lastModified": 1797867960,
     "public": true
+  },
+  "tangled": {
+    "type": "git",
+    "url": "https://tangled.org/tangled.org/core",
+    "ref": "HEAD",
+    "rev": "5e76b119d4e3974cc1147b495144cbec640765dd",
+    "narHash": "sha256-56QnUxXNYGTCDgYkdbmFFj5nimqiGcYJAmNeumgZbSU=",
+    "lastModified": 1797916167
   },
   "vpn-confinement": {
     "type": "github",

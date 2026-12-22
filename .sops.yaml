@@ -72,6 +72,12 @@ creation_rules:
     - age:
       - *admin_misty
       - *server_mistyttmdev
+  # atproto PDS and Tangled knot: thedogpark only.
+  - path_regex: secrets/(pds|knot)\.yaml$
+    key_groups:
+    - age:
+      - *admin_misty
+      - *server_mistyttmdev
   # Shared between thedogpark and thekennel.
   - path_regex: secrets/(crowdsec|fail2ban|matrix-alertmanager)\.yaml$
     key_groups:

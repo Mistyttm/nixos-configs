@@ -127,6 +127,16 @@
               group = "nginx";
               dnsProvider = "porkbun";
             };
+            # Wildcard covers handles hosted under the PDS domain.
+            "pds.mistyttm.dev" = {
+              group = "nginx";
+              dnsProvider = "porkbun";
+              extraDomainNames = ["*.pds.mistyttm.dev"];
+            };
+            "knot.mistyttm.dev" = {
+              group = "nginx";
+              dnsProvider = "porkbun";
+            };
           };
         };
 
@@ -284,6 +294,39 @@
             locations."/" = {
               proxyPass = "http://10.100.0.2:5690";
               proxyWebsockets = true;
+            };
+          };
+
+          "pds.mistyttm.dev" = {
+            useACMEHost = "pds.mistyttm.dev";
+            forceSSL = true;
+            serverAliases = ["*.pds.mistyttm.dev"];
+            extraConfig = hsts;
+
+            locations."/" = {
+              proxyPass = "http://127.0.0.1:2583";
+              proxyWebsockets = true;
+              # PDS_BLOB_UPLOAD_LIMIT defaults to 300 MiB.
+              extraConfig = ''
+                client_max_body_size 300M;
+              '';
+            };
+          };
+
+          # The knot sets its own CORS headers; adding more here breaks them.
+          "knot.mistyttm.dev" = {
+            useACMEHost = "knot.mistyttm.dev";
+            forceSSL = true;
+            extraConfig = hsts;
+
+            locations."/" = {
+              proxyPass = "http://127.0.0.1:5555";
+              proxyWebsockets = true;
+              extraConfig = ''
+                client_max_body_size 0;
+                proxy_request_buffering off;
+                proxy_buffering off;
+              '';
             };
           };
         };

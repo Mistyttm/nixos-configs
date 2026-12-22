@@ -123,6 +123,10 @@ group = "system"
 url = "github:manic-systems/tack"
 group = "core"
 
+[inputs.tangled]
+url = "git+https://tangled.org/tangled.org/core"
+group = "server"
+
 [inputs.vpn-confinement]
 url = "github:Maroka-chan/VPN-Confinement"
 group = "server"

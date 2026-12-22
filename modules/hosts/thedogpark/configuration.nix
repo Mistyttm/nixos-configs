@@ -15,6 +15,8 @@
       motd
       prometheus-exporter
       deploy-jump
+      bluesky-pds
+      # tangled-knot
     ];
 
     networking.hostName = "thedogpark";
@@ -86,6 +88,8 @@
             "/.well-known/matrix/"
             "/livekit/"
           ];
+          "pds.mistyttm.dev" = ["/xrpc/"];
+          "knot.mistyttm.dev" = ["/xrpc/"];
         };
         # Alert-only until `cscli alerts list` shows no false positives.
         simulatedScenarios = [
