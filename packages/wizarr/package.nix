@@ -13,7 +13,7 @@
 in
   python.pkgs.buildPythonApplication (finalAttrs: {
     pname = "wizarr";
-    version = "2026.12.0";
+    version = "2026.12.2";
     # Upstream's pyproject.toml has no build backend; it's run from a source checkout (see their Dockerfile), so install the tree as-is.
     pyproject = false;
 
@@ -21,7 +21,7 @@ in
       owner = "Wizarrrr";
       repo = "wizarr";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-Y3E2EkUyuEQiFiqSchRc56RbR2jKL3yj55OsO1T9y7I=";
+      hash = "sha256-a2jrSaXAtZsIy30kdBEWtaVl1BJCpHEZBK4mUOyowuY=";
     };
 
     patches = [
@@ -35,7 +35,7 @@ in
       inherit (finalAttrs) pname version src;
       sourceRoot = "${finalAttrs.src.name}/app/static";
       fetcherVersion = 2;
-      hash = "sha256-ApAmLTpUmmJ8d6Fadh00MIzEQOmqeHuzQZuf8Lp1zX4=";
+      hash = "sha256-VPFeZQ5J2930EnePj64a6DVN3rovtkhTSDq/ojUSOJY=";
     };
 
     nativeBuildInputs = [
