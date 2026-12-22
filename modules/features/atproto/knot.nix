@@ -52,7 +52,7 @@
 
       systemd.services.knot-rs.unitConfig.RequiresMountsFor = [cfg.storageDir];
 
-      services.matrix-notify.watchedUnits = ["knot-rs.service" "acme-knot.mistyttm.dev.service"];
+      services.matrix-notify.watchedUnits = ["knot-rs.service" "acme-order-renew-knot.mistyttm.dev.service"];
     };
   };
 }

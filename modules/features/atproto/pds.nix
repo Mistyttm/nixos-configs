@@ -48,7 +48,7 @@
         serviceConfig.ReadWritePaths = lib.mkIf (!lib.hasPrefix "${dataDir}/" cfg.blobDir) [cfg.blobDir];
       };
 
-      services.matrix-notify.watchedUnits = ["bluesky-pds.service" "acme-pds.mistyttm.dev.service"];
+      services.matrix-notify.watchedUnits = ["bluesky-pds.service" "acme-order-renew-pds.mistyttm.dev.service"];
     };
   };
 }
