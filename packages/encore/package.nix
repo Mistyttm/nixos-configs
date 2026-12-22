@@ -27,14 +27,14 @@
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "encore";
-    version = "0.2.15";
+    version = "0.2.18";
     __structuredAttrs = true;
 
     src = fetchFromGitHub {
       owner = "ScoreSaber";
       repo = "encore";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-aZcw1n9gOoVxQDQBdS/WRvLOFju+zOWnqTxJcw9xeKo=";
+      hash = "sha256-Q+nIjksVJaDGjezLoXekXWURXVKM/DrreMOKrdFHLik=";
     };
 
     pnpmDeps = fetchPnpmDeps {
