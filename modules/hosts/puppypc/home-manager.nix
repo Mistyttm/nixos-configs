@@ -23,7 +23,7 @@
         kitty
         direnv
         gameModding
-        sable
+        # sable
         mangohud
         # linux-wallpaperengine
         # protonmail
