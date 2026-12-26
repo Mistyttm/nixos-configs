@@ -10,6 +10,10 @@
     nixpkgs = {
       url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
       group = "core";
+      patches = [
+        # proton-vpn: disable the Python metadata check that fails its build.
+        "https://github.com/NixOS/nixpkgs/pull/607213"
+      ];
     };
 
     flake-file = {
