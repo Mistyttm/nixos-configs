@@ -7,7 +7,21 @@
   }: {
     programs.vscode = {
       enable = true;
-      package = pkgs.vscode.fhs;
+      # sops key in /run/secrets is invisible to git/ssh inside VS Code.
+      package =
+        (pkgs.vscode.override {
+          buildVscode = args:
+            pkgs.buildVscode (args
+              // {
+                customizeFHSEnv = fhsArgs:
+                  fhsArgs
+                  // {
+                    extraBwrapArgs =
+                      (fhsArgs.extraBwrapArgs or [])
+                      ++ ["--ro-bind-try /etc/ssh /etc/ssh"];
+                  };
+              });
+        }).fhs;
       profiles.default = {
         enableUpdateCheck = false;
         enableExtensionUpdateCheck = true;
