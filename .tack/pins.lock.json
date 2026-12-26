@@ -12,6 +12,7 @@
     "import-tree": "github:denful/import-tree",
     "jovian-nixos": "github:Jovian-Experiments/Jovian-NixOS",
     "laminix": "github:jackboykin/laminix",
+    "microvm": "github:microvm-nix/microvm.nix",
     "mkdocs-flake": "github:applicative-systems/mkdocs-flake",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
     "nix-index-database": "github:nix-community/nix-index-database",
@@ -136,6 +137,15 @@
     "rev": "3f670013bb2c112691a3d4ad920071c41527eff2",
     "narHash": "sha256-98/bW15sZWR7oF4swHdjezSVoaH6MRMfv0iLYDdEtCg=",
     "lastModified": 1796331463,
+    "public": true
+  },
+  "microvm": {
+    "type": "github",
+    "owner": "microvm-nix",
+    "repo": "microvm.nix",
+    "rev": "2439516f8a0021296b2ffc10d5cd67f984263ae8",
+    "narHash": "sha256-GwexaK7LLtI1jiKCI2K31xhmishSUhwZUXqPcvJS9ng=",
+    "lastModified": 1798140963,
     "public": true
   },
   "mkdocs-flake": {
