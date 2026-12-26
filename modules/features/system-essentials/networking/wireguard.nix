@@ -153,6 +153,9 @@
       else cfg.profile;
     profile = profiles.${selectedProfileName} or null;
 
+    # hostname -> wg0 address, from each profile's own interface config.
+    peerAddresses = lib.mapAttrs (_: p: lib.head (lib.splitString "/" (lib.head p.interfaces.wg0.ips))) profiles;
+
     ipt = "iptables -w";
 
     # Inserted at the top of nixos-fw, ahead of the ports opened on every
@@ -234,6 +237,12 @@
           cfg.extraInterfaces
         ];
       };
+
+      # `ssh <host>` reaches every other peer over the tunnel.
+      programs.ssh.extraConfig = lib.concatStrings (lib.mapAttrsToList (name: ip: ''
+        Host ${name}
+          HostName ${ip}
+      '') (removeAttrs peerAddresses [selectedProfileName]));
 
       networking.firewall.allowedUDPPorts = (profile.allowedUDPPorts or []) ++ cfg.extraAllowedUDPPorts;
       networking.firewall.checkReversePath = lib.mkDefault "loose";
