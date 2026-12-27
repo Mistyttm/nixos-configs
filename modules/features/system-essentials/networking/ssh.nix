@@ -24,7 +24,13 @@
     };
 
     config = lib.mkMerge [
-      {services.openssh.enable = true;}
+      {
+        services.openssh = {
+          enable = true;
+          # Only keys declared in this repo; ignores ~/.ssh/authorized_keys.
+          authorizedKeysInHomedir = false;
+        };
+      }
 
       (lib.mkIf cfg.hardened {
         # Refuse to build a config that would lock every allowed user out.

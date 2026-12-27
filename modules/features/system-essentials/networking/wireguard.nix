@@ -9,7 +9,7 @@
 
     thedogpark = {
       name = "thedogpark";
-      publicKey = "azW44KgfL9wjmY/XMlO8vhKUuJVomRB5U6PtGYJYlg8=";
+      publicKey = "vlsKxo+kige3qmRrbBaF2nrIKAzHCHWuGtYOpM6TYHU=";
       endpoint = "mistyttm.dev:51820";
       allowedIPs = ["10.100.0.0/24"];
       persistentKeepalive = 25;

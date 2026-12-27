@@ -204,6 +204,9 @@
                 proxy_set_header X-Forwarded-For $remote_addr;
                 proxy_set_header X-Forwarded-Proto $scheme;
                 proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwarded-Host $host;
+                proxy_set_header X-Forwarded-Server $hostname;
                 client_max_body_size 50M;
                 proxy_http_version 1.1;
                 proxy_read_timeout 300s;
@@ -215,6 +218,7 @@
               extraConfig = ''
                 return 200 '{"m.homeserver": {"base_url": "https://mistyttm.dev"}}';
                 default_type application/json;
+                ${hsts}
                 add_header Access-Control-Allow-Origin *;
               '';
             };
@@ -223,6 +227,7 @@
               extraConfig = ''
                 return 200 '{"m.server": "mistyttm.dev:443"}';
                 default_type application/json;
+                ${hsts}
                 add_header Access-Control-Allow-Origin *;
               '';
             };
