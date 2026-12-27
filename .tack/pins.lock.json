@@ -62,9 +62,9 @@
     "type": "github",
     "owner": "denful",
     "repo": "flake-file",
-    "rev": "14e9d8273253aaa23477b3b2ac039db6922f307a",
-    "narHash": "sha256-AShOpvtpN9K0AfevWIlV6yjnL6Nb2tUsp4gjPVqs6t8=",
-    "lastModified": 1796241694,
+    "rev": "51477de29e85d83c81b4ebc80d0409b840e45896",
+    "narHash": "sha256-b7oA7iWUxE8DZZoEHEZXJdc9rrf0V60GGPsCFPx+4ls=",
+    "lastModified": 1798393224,
     "public": true
   },
   "flake-parts": {
@@ -107,9 +107,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
-    "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
-    "lastModified": 1798249372,
+    "rev": "e05b268846553278ff4a10ab21686c80ccd9547a",
+    "narHash": "sha256-ch9pyThdDWHOs9VjXe6V+c+N6cGraKo5vWpSzxM32To=",
+    "lastModified": 1798366254,
     "public": true
   },
   "import-tree": {
@@ -231,14 +231,14 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.zst?lastModified=1798133650&rev=cdaea047fcab9e534ffff5011e32872ec500665d",
-    "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
-    "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
-    "lastModified": 1798133650,
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1152056.08188e722768/nixexprs.tar.zst?lastModified=1798271609&rev=08188e72276848880a783b2a36619fe3766f3173",
+    "rev": "08188e72276848880a783b2a36619fe3766f3173",
+    "narHash": "sha256-ImXzMF0uU8QIoXfKlrcpfTsa22ICVBPxGHyh2TgRhAQ=",
+    "lastModified": 1798271609,
     "patched": {
-      "path": "/nix/store/9mrpr3n498brkj8rn9bgl8pxl0z8q79y-source",
-      "narHash": "sha256-P28ESDMhkd4r8w0PNRyMqRODcsjDC2UqvJt5zzor9hU=",
-      "lastModified": 1798133650,
+      "path": "/nix/store/0hmb23c805s9pqdnj073vjy0xfyi3gaf-source",
+      "narHash": "sha256-8KTYE5YivJPueptHNK8241cpw1c9Bb/jx38qBRo+tbo=",
+      "lastModified": 1798271609,
       "patches": [
         {
           "source": "https://github.com/NixOS/nixpkgs/pull/607213",
