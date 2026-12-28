@@ -62,9 +62,9 @@
     "type": "github",
     "owner": "denful",
     "repo": "flake-file",
-    "rev": "51477de29e85d83c81b4ebc80d0409b840e45896",
-    "narHash": "sha256-b7oA7iWUxE8DZZoEHEZXJdc9rrf0V60GGPsCFPx+4ls=",
-    "lastModified": 1798393224,
+    "rev": "721f20a7d099061fefeef0b98bea7f19ccaf4939",
+    "narHash": "sha256-BnMC9xDZQuer9oeQpr+IAUvoKKrWXgmoeYRypTyLb4A=",
+    "lastModified": 1798395273,
     "public": true
   },
   "flake-parts": {
@@ -107,9 +107,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "e05b268846553278ff4a10ab21686c80ccd9547a",
-    "narHash": "sha256-ch9pyThdDWHOs9VjXe6V+c+N6cGraKo5vWpSzxM32To=",
-    "lastModified": 1798366254,
+    "rev": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
+    "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
+    "lastModified": 1798411770,
     "public": true
   },
   "import-tree": {
