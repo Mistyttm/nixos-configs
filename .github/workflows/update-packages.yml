@@ -161,7 +161,6 @@ jobs:
       fail-fast: false
       matrix:
         package:
-          - dispatcharr
           - encore
           - i-sponsor-block-tv
           - jackify
