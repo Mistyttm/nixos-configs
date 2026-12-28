@@ -62,7 +62,14 @@ in
       flask-login
       flask-migrate
       flask-restx
-      flask-session
+      # nixpkgs has flit-core 4, which builds it fine.
+      (flask-session.overridePythonAttrs (old: {
+        postPatch =
+          (old.postPatch or "")
+          + ''
+            substituteInPlace pyproject.toml --replace-fail 'flit_core<4' flit_core
+          '';
+      }))
       flask-sqlalchemy
       flask-wtf
       gunicorn
