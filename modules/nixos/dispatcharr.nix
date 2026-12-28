@@ -61,6 +61,7 @@
       proxy_set_header X-Forwarded-Proto $scheme;
       proxy_set_header X-Forwarded-Host $host:$server_port;
       proxy_set_header X-Forwarded-Port $server_port;
+      proxy_set_header X-Forwarded-Server $hostname;
     '';
 
     environment =

@@ -13,6 +13,10 @@
       patches = [
         # proton-vpn: disable the Python metadata check that fails its build.
         "https://github.com/NixOS/nixpkgs/pull/607213"
+        # handbrake: drop an ffmpeg patch already in 8.1.4.
+        "https://github.com/NixOS/nixpkgs/pull/607442"
+        # flask-session: allow flit-core 4.
+        "https://github.com/NixOS/nixpkgs/pull/607713"
       ];
     };
 

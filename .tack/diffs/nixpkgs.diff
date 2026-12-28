@@ -1,3 +1,14 @@
+diff --git a/pkgs/by-name/ha/handbrake/package.nix b/pkgs/by-name/ha/handbrake/package.nix
+--- a/pkgs/by-name/ha/handbrake/package.nix
++++ b/pkgs/by-name/ha/handbrake/package.nix
+@@ -152,7 +152,6 @@
+       "${src}/contrib/ffmpeg/A22-fix-d3d11-static-pool-size-error.patch"
+       "${src}/contrib/ffmpeg/A23-movenc-set-the-chapters-track-language-to-the-same-a.patch"
+       "${src}/contrib/ffmpeg/A24-movenc-use-version-2-audio-descriptor-for-2-channels.patch"
+-      "${src}/contrib/ffmpeg/A26-avformat-movenc-fix-mov_create_dvd_sub_decoder_speci.patch"
+     ];
+   });
+ 
 diff --git a/pkgs/by-name/pr/proton-vpn/linux.nix b/pkgs/by-name/pr/proton-vpn/linux.nix
 --- a/pkgs/by-name/pr/proton-vpn/linux.nix
 +++ b/pkgs/by-name/pr/proton-vpn/linux.nix
@@ -11,3 +22,40 @@ diff --git a/pkgs/by-name/pr/proton-vpn/linux.nix b/pkgs/by-name/pr/proton-vpn/l
    passthru.updateScript = nix-update-script { };
  
    meta = meta // {
+diff --git a/pkgs/development/python-modules/flask-session/default.nix b/pkgs/development/python-modules/flask-session/default.nix
+--- a/pkgs/development/python-modules/flask-session/default.nix
++++ b/pkgs/development/python-modules/flask-session/default.nix
+@@ -23,7 +23,7 @@
+   python-memcached,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "flask-session";
+   version = "0.8.0";
+   pyproject = true;
+@@ -31,11 +31,12 @@
+   src = fetchFromGitHub {
+     owner = "pallets-eco";
+     repo = "flask-session";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-QLtsM0MFgZbuLJPLc5/mUwyYc3bYxildNKNxOF8Z/3Y=";
+   };
+ 
+   build-system = [ flit-core ];
++  pythonRelaxBuildSystem = [ "flit-core" ];
+ 
+   dependencies = [
+     cachelib
+@@ -71,8 +72,8 @@
+   meta = {
+     description = "Flask extension that adds support for server-side sessions";
+     homepage = "https://github.com/pallets-eco/flask-session";
+-    changelog = "https://github.com/pallets-eco/flask-session/releases/tag/${version}";
++    changelog = "https://github.com/pallets-eco/flask-session/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ zhaofengli ];
+   };
+-}
++})
