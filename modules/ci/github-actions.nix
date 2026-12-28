@@ -55,8 +55,14 @@
     pre-commit.settings.hooks.github-workflows-sync = {
       enable = true;
       name = "GitHub workflows sync check";
-      entry = "bash -c 'nix run .#write-workflows && git diff --quiet -- .github/workflows || (echo \"GitHub workflows are out of sync: run nix run .#write-workflows\" && exit 1)'";
-      files = "^(modules/ci/.*|\\.github/workflows/.*)$";
+      entry = toString (pkgs.writeShellScript "github-workflows-sync" ''
+        git diff --cached --name-only --no-renames | grep -qE '^(modules/ci|packages|\.github/workflows)/' || exit 0
+        nix run .#write-workflows && git diff --quiet -- .github/workflows && exit 0
+        echo "GitHub workflows are out of sync: run nix run .#write-workflows" >&2
+        exit 1
+      '');
+      # pre-commit's `files` never matches deletions.
+      always_run = true;
       pass_filenames = false;
     };
   };

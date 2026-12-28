@@ -125,7 +125,7 @@ modules/
   parts.nix                    # flake-parts `systems` list
   packages.nix                 # overlay wiring packages/*/package.nix, perSystem pkgs
   secrets.nix                  # auto-registers flake.secrets.<name> from secrets/*.yaml
-  checks.nix                   # formatter + pre-commit hooks (alejandra, deadnix)
+  checks.nix                   # formatter + pre-commit hooks (alejandra, deadnix, commitizen)
   devshells.nix                # `nix develop` shell (numtide/devshell)
   docs.nix                     # mkdocs-flake root wiring (docs/ + mkdocs.yml)
   topology.nix                 # nix-topology network diagram definition
@@ -268,8 +268,9 @@ cfg.enable { ... }`) but are still wrapped in
 
 - Formatter: `alejandra` (invoke via `nix fmt`).
 - Lint: `deadnix` (auto-edit enabled in pre-commit).
-- Pre-commit hooks run both; `commitizen` is currently disabled (Python
-  3.14 compatibility issue — don't re-enable without checking that).
+- Pre-commit hooks run both, plus `commitizen` (commit message format) and a
+  check that `.github/workflows` matches `modules/ci`. Run `nix develop` to
+  install or update them.
 - Dev shell: `nix develop` provides `just`, `nixfmt`, `deadnix`, and an
   `fmt` command (`nix fmt`) that runs formatting.
 - Commit messages **must** follow Conventional Commits — see
