@@ -109,23 +109,7 @@
 
     system.stateVersion = "24.05";
 
-    services.sunshineStreaming = {
-      enable = true;
-      user = "misty";
-      hostName = "puppypc";
-      openFirewall = true;
-      autoStart = true;
-      # Stream the center monitor where Steam Big Picture launches.
-      outputName = "DP-2";
-      # Add extra apps here if needed:
-      # extraApps = [
-      #   {
-      #     name = "Lutris";
-      #     detached = [ "${pkgs.lutris}/bin/lutris" ];
-      #     image-path = "lutris.png";
-      #   }
-      # ];
-    };
+    services.moonshine.firewallInterfaces = ["enp12s0" "wlp13s0"];
 
     nixconfig.insecurePackages = [
       "electron-40.10.5"

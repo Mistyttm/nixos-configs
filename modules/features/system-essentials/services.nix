@@ -21,7 +21,7 @@
           "--prefer"
           "^(Isolated Web Co|Web Content|WebExtensions|java|code)$"
           "--avoid"
-          "^(.?kwin_wayland.*|.?plasmashell.*|Xwayland|sddm|systemd|.?sunshine.*)$"
+          "^(.?kwin_wayland.*|.?plasmashell.*|Xwayland|sddm|systemd|.?moonshine.*)$"
         ];
       };
 

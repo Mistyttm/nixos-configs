@@ -1,7 +1,7 @@
 {self, ...}: {
   flake.nixosModules.gaming = {pkgs, ...}: {
     imports = [
-      self.nixosModules.sunshine
+      self.nixosModules.moonshine
     ];
 
     environment.systemPackages = with pkgs; [
