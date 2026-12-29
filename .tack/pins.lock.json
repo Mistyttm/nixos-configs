@@ -107,9 +107,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "eb92f53d53ba13dfb5066c8441e845a808005fd5",
-    "narHash": "sha256-3JEi7V0iguDOFAt252uRymEme2RdtOt9zOkLywt3ktw=",
-    "lastModified": 1798514847,
+    "rev": "0b8ed64e63c69c08426845e583ea89c4f117bb5f",
+    "narHash": "sha256-ne9AGKDSeXO0wPx9gVxiqzxYqrwkGW2SnZK8N5KFZOU=",
+    "lastModified": 1798560109,
     "public": true
   },
   "import-tree": {
@@ -231,32 +231,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1152056.08188e722768/nixexprs.tar.zst?lastModified=1798271609&rev=08188e72276848880a783b2a36619fe3766f3173",
-    "rev": "08188e72276848880a783b2a36619fe3766f3173",
-    "narHash": "sha256-ImXzMF0uU8QIoXfKlrcpfTsa22ICVBPxGHyh2TgRhAQ=",
-    "lastModified": 1798271609,
-    "patched": {
-      "path": "/nix/store/gxdpv2hyds28gdiqh1fmmh2hry61wl21-source",
-      "narHash": "sha256-Xv3xAFRqBf8S24y/3zqH28Ken+OGfU8R8pgqo3Nd/y0=",
-      "lastModified": 1798271609,
-      "patches": [
-        {
-          "source": "https://github.com/NixOS/nixpkgs/pull/607213",
-          "url": "https://github.com/NixOS/nixpkgs/pull/607213",
-          "file": "patches/nixpkgs/pr-607213.patch",
-          "sha256": "47399141d6c50c1f71d1f4dd8415552be350b0c430e8d47bc08c6d1345a1cb44",
-          "head": "b1ab9bf0521140d7c66f0687cbfe4ca337c333cd"
-        },
-        {
-          "source": "https://github.com/NixOS/nixpkgs/pull/607442",
-          "url": "https://github.com/NixOS/nixpkgs/pull/607442",
-          "file": "patches/nixpkgs/pr-607442.patch",
-          "sha256": "52e7f60d8a5fffe3ae61abdc322dada774fd3c095d123dc3c95981fd442a2b7f",
-          "head": "f8e8ab276225d09327cc28c143d813856da55859"
-        }
-      ],
-      "diff": "b4b55d367420dce9ca2e73b1289d801e410ba4d224d809e3f00dec4b8050a0ff"
-    }
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1153835.c4761e97a7a1/nixexprs.tar.zst?lastModified=1798465808&rev=c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+    "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+    "narHash": "sha256-R8a1KR9nCLLKNBob20JM3KihzL5r6rT0UgBOqxfIKhw=",
+    "lastModified": 1798465808
   },
   "plasma-manager": {
     "type": "github",
