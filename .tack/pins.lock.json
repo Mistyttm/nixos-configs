@@ -35,9 +35,9 @@
     "type": "github",
     "owner": "chaotic-cx",
     "repo": "nyx",
-    "rev": "e13ce452a8c2c15f17858deef3192c72c3ee7c8f",
-    "narHash": "sha256-0UGZTILNnEjfw0sobRSKbs1hKRPp5hQuVeRFe7wRc8I=",
-    "lastModified": 1798384871,
+    "rev": "b3780d61ce12ecad0e0c4afac9a7cf217989db3b",
+    "narHash": "sha256-320FS16XzlAHmHCQfiPv1U+KDdvf/Qt6lQJPc6QzWPU=",
+    "lastModified": 1798536289,
     "public": true
   },
   "devshell": {
@@ -161,9 +161,9 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "dc9475a13c5e6048f1aee1675ab07c5730faf1b3",
-    "narHash": "sha256-8AWWkDQ8QgF+fVvrSvClNjS6wlQJQHpHQGw8xWsfkLs=",
-    "lastModified": 1798407932,
+    "rev": "70b9fba33d2b6446b918d7ab49fc9c748b35fe82",
+    "narHash": "sha256-oRdLu0J+bz+bytVEUG1LSQCrTkI2ZQS4WBWwRWr57ok=",
+    "lastModified": 1798507521,
     "public": true
   },
   "nix-index-database": {
@@ -197,9 +197,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-vscode-extensions",
-    "rev": "87780fb919a8e3f8bc4f88a94cf04b3b5cc3faaa",
-    "narHash": "sha256-+/GZvNT4cgtNWBZlljqapyolFTUdsHqyN+PV0LBgBXc=",
-    "lastModified": 1798436314,
+    "rev": "ef931db0ac3222c073a485ea365ff017488e8ab0",
+    "narHash": "sha256-OgXi7QaWOB+2s6Cu9Ly8dgUA5SN24Tl1ui/ajO8lzhk=",
+    "lastModified": 1798526405,
     "public": true
   },
   "nix-wrapper-modules": {
@@ -271,9 +271,9 @@
     "type": "github",
     "owner": "SableClient",
     "repo": "sable-next",
-    "rev": "a35a2d28dcdd30228be49d07fda507029725683f",
-    "narHash": "sha256-kOXSmwaidee1E5WTl2VMEpwDP8M6NyLFe0h/0/KHQSo=",
-    "lastModified": 1798453388,
+    "rev": "43cded4e695b93ccaeb93c03f8e9bb992e0d1b56",
+    "narHash": "sha256-4DTjGONXqchGb9+D23ByeCUMCSw3lVT8GuxthnmuxEs=",
+    "lastModified": 1798477729,
     "public": true
   },
   "skwd-wall": {
