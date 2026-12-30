@@ -88,6 +88,7 @@
       nixpkgs = {
         overlays = [
           self.overlays.default
+          self.overlays.nib
           inputs.nix-vscode-extensions.overlays.default
           self.overlays.kde-plasma-workspace-xdg-fix
           inputs.grimoire.overlays.default

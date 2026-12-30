@@ -75,6 +75,11 @@ url = "github:manic-systems/ncro"
 exclude_follow = ["nixpkgs"]
 group = "system"
 
+[inputs.nib]
+url = "github:manic-systems/nib"
+exclude_follow = ["nixpkgs"]
+group = "tooling"
+
 [inputs.nix-cachyos-kernel]
 url = "github:xddxdd/nix-cachyos-kernel/release"
 exclude_follow = ["nixpkgs"]

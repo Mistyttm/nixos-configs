@@ -26,6 +26,8 @@
         enableUpdateCheck = false;
         enableExtensionUpdateCheck = true;
         extensions = with pkgs.vscode-marketplace; [
+          pkgs.nib-vscode
+          bbenoist.nix
           formulahendry.auto-rename-tag
           aaron-bond.better-comments
           matthiasschedel.bibtex-manager
@@ -49,7 +51,6 @@
           davidanson.vscode-markdownlint
           pkief.material-icon-theme
           arrterian.nix-env-selector
-          jnoortheen.nix-ide
           christian-kohler.npm-intellisense
           christian-kohler.path-intellisense
           ms-vscode-remote.remote-ssh
@@ -85,7 +86,7 @@
             };
           };
 
-          "[nix]".editor.defaultFormatter = "jnoortheen.nix-ide";
+          "[nix]".editor.defaultFormatter = "manic-systems.nib";
           "[css]".editor.defaultFormatter = "esbenp.prettier-vscode";
           "[javascript]".editor.defaultFormatter = "esbenp.prettier-vscode";
           "[markdown]".editor.defaultFormatter = "yzhang.markdown-all-in-one";
@@ -264,15 +265,6 @@
 
           nixEnvSelector = {
             useFlakes = true;
-          };
-
-          nix = {
-            enableLanguageServer = true;
-            formatterPath = "nixfmt";
-            serverSettings = {
-              autofetch = true;
-              nil.formatting.command = ["nixfmt"];
-            };
           };
 
           workbench.experimental.modernUI = false;

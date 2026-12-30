@@ -17,7 +17,6 @@
       libnotify
       teams-for-linux
       python3
-      nil
       heroic
       gimp
       qbittorrent

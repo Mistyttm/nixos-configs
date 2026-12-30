@@ -84,7 +84,6 @@
 
     environment.systemPackages = with pkgs; [
       direnv
-      nil
       intel-vaapi-driver
       btop # Resource monitor
       ncdu # Disk usage analyzer

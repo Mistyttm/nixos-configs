@@ -5,8 +5,6 @@
         "*.nix": "nix"
     },
     "[nix]": {
-        "editor.defaultFormatter": "jnoortheen.nix-ide"
-    },
-    "nix.enableLanguageServer": true,
-    "nix.serverPath": "nil"
+        "editor.defaultFormatter": "manic-systems.nib"
+    }
 }

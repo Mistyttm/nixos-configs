@@ -105,7 +105,6 @@
     environment.systemPackages = with pkgs; [
       nodejs
       direnv
-      nil
       packwiz
       cron
       nix-ld

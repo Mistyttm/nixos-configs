@@ -19,8 +19,7 @@
       ookla-speedtest
       cabextract
       nixfmt
-      nixd
-      nil
+      nib
       scrcpy
       file
       nixfmt

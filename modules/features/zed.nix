@@ -11,12 +11,13 @@
       };
     };
 
+    xdg.dataFile."zed/extensions/installed/nib".source = pkgs.nib-zed;
+
     programs.zed-editor = {
       enable = true;
       enableMcpIntegration = true;
       extraPackages = with pkgs; [
-        nixd
-        nil
+        nib
         alejandra
         deadnix
         nixfmt
@@ -117,27 +118,13 @@
         theme = "Dracula";
         ui_font_size = 16;
         buffer_font_size = 16;
-        lsp = {
-          nixd = {
-            settings = {
-              diagnostic = {
-                suppress = ["sema-extra-with"];
-              };
-            };
-          };
-          nil = {
-            initialization_options = {
-              formatting = {
-                command = ["alejandra"];
-              };
-            };
-            settings = {
-              diagnostics = {
-                ignored = ["unused_binding"];
-              };
-              autoArchive = true;
-            };
-          };
+        languages.Nix = {
+          language_servers = ["nib" "!nil" "!nixd" "..."];
+          formatter = "language_server";
+        };
+        lsp.nib.settings.configuration = {
+          format.command = "alejandra";
+          lint.ignore = ["unused-with" "unused-binding"];
         };
         format_on_save = "on";
         inlay_hints = {
