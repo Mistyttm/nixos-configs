@@ -9,6 +9,7 @@
       thekennelHardware
       thekennelHomeManager
       system-essentials
+      ncro
       auto-upgrade-reboot
       misty
       docker

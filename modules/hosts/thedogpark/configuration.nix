@@ -5,6 +5,7 @@
       thedogparkHardware
       thedogparkHomeManager
       system-essentials
+      ncro
       auto-upgrade-reboot
       misty
       cli-tools

@@ -9,6 +9,7 @@
       puppypcHardware
       puppypcHomeManager
       system-essentials
+      ncro
       misty
       audio
       plymouth

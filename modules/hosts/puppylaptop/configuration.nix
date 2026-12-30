@@ -7,6 +7,7 @@
       audio
       plymouth
       system-essentials
+      ncro
       auto-cpu-frequency
       misty
       bluetooth

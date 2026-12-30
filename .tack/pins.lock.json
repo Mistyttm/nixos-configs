@@ -14,6 +14,7 @@
     "laminix": "github:jackboykin/laminix",
     "microvm": "github:microvm-nix/microvm.nix",
     "mkdocs-flake": "github:applicative-systems/mkdocs-flake",
+    "ncro": "github:manic-systems/ncro",
     "nix-cachyos-kernel": "github:xddxdd/nix-cachyos-kernel/release",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nix-minecraft": "github:Infinidoge/nix-minecraft",
@@ -155,6 +156,15 @@
     "rev": "9d2a8bc6b91c823689dd1f9d028562a82740efaa",
     "narHash": "sha256-EYUQt79+r2Q7G65bYPiQr46fugK53FTIyWyPVVllmQw=",
     "lastModified": 1795691318,
+    "public": true
+  },
+  "ncro": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "ncro",
+    "rev": "45aa2149b43dee4f14e149999e6553194c0e20c1",
+    "narHash": "sha256-seIR4yVCQcCjETPQPBMjF0gS7pNZtLJbB8IgsEXSSMk=",
+    "lastModified": 1798161819,
     "public": true
   },
   "nix-cachyos-kernel": {
