@@ -23,6 +23,9 @@
       '';
     };
     pre_command = [[(lib.getExe close-desktop-steam)]];
+
+    # Monado's Vulkan layer segfaults alongside Moonshine's in Steam's container.
+    env.NO_ENABLE_TIMELINE_SEMAPHORE = "1";
   in {
     services.moonshine = {
       enable = true;
@@ -36,7 +39,7 @@
             title = "Steam Big Picture";
             command = [steam "-steamos3" "steam://open/bigpicture"];
             steam_integration = true;
-            inherit pre_command;
+            inherit pre_command env;
           }
         ];
 
@@ -45,7 +48,7 @@
             type = "steam";
             library = "$HOME/.local/share/Steam";
             command = [steam "-steamos3" "-bigpicture" "steam://rungameid/{game_id}"];
-            inherit pre_command;
+            inherit pre_command env;
           }
         ];
       };
