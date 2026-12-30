@@ -29,6 +29,7 @@ in {
         };
         steps = [
           (steps.checkout // {with_.ref = "\${{ github.event.workflow_run.head_sha || github.sha }}";})
+          steps.retryCurl
           (steps.installLix [])
           steps.materializeTack
           {

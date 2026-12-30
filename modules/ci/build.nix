@@ -45,6 +45,7 @@ in {
               [steps.checkout]
               ++ steps.maximizeDiskSpace null
               ++ [
+                steps.retryCurl
                 (steps.installLix [])
                 steps.materializeTack
                 {
@@ -75,7 +76,7 @@ in {
             steps =
               [steps.checkout]
               ++ steps.maximizeDiskSpace "matrix.arch"
-              ++ [(steps.installLix ["max-jobs = 2"]) steps.materializeTack]
+              ++ [steps.retryCurl (steps.installLix ["max-jobs = 2"]) steps.materializeTack]
               ++ steps.caches
               ++ [
                 {
@@ -120,7 +121,7 @@ in {
             steps =
               [steps.checkout]
               ++ steps.maximizeDiskSpace "matrix.group.arch"
-              ++ [(steps.installLix ["max-jobs = 2"]) steps.materializeTack]
+              ++ [steps.retryCurl (steps.installLix ["max-jobs = 2"]) steps.materializeTack]
               ++ steps.caches
               ++ [
                 {

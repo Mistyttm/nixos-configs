@@ -89,6 +89,12 @@
           }
         ];
 
+      # The Lix installer action downloads with a bare curl that never retries.
+      retryCurl = {
+        name = "Make curl retry";
+        run = "printf '%s\\n' 'retry = 5' 'retry-all-errors' >> ~/.curlrc";
+      };
+
       installLix = extra: {
         name = "Install Lix";
         uses = "samueldr/lix-gha-installer-action@latest";

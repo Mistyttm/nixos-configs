@@ -27,6 +27,7 @@ in {
         steps = [
           steps.checkout
           steps.configureGit
+          steps.retryCurl
           (steps.installLix [])
           steps.materializeTack
           {

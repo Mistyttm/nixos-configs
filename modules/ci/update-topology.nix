@@ -24,6 +24,7 @@ in {
         steps = [
           steps.checkout
           steps.configureGit
+          steps.retryCurl
           (steps.installLix config.doggate.ci.allCoresNixConfig)
           steps.materializeTack
           steps.magicNixCache

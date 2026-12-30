@@ -22,8 +22,15 @@
     nixpkgs.overlays = [
       (final: prev: let
         nyx = inputs.chaotic.overlays.default final prev;
+        # archive.cachyos.org serves HTML with a 200, so try the mirror first: chaotic-cx/nyx#4038
+        eacPackages = nyx.linuxPackages_cachyos-eac-bin.override {
+          fetchurl = args: prev.fetchurl (args // {urls = lib.reverseList args.urls;});
+        };
       in {
-        inherit (nyx) linuxPackages_cachyos-eac-bin systemd-boot-cachyos-signed systemd_cachyos-eac zfs_cachyos nvidia_cachyos linuxPackages_cachyos;
+        inherit (nyx) zfs_cachyos nvidia_cachyos linuxPackages_cachyos;
+        linuxPackages_cachyos-eac-bin = eacPackages;
+        systemd-boot-cachyos-signed = eacPackages.signedBootloader;
+        systemd_cachyos-eac = eacPackages.systemdWithSignedBootloader;
       })
     ];
 

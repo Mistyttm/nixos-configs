@@ -23,6 +23,7 @@ in {
           runsOn = "ubuntu-latest";
           steps = [
             steps.checkout
+            steps.retryCurl
             (steps.installLix [])
             steps.materializeTack
             {
@@ -37,6 +38,7 @@ in {
           runsOn = "ubuntu-latest";
           steps = [
             steps.checkout
+            steps.retryCurl
             (steps.installLix [])
             steps.materializeTack
             {

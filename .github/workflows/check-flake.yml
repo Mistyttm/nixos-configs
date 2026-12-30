@@ -6,6 +6,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Make curl retry
+        run: printf '%s\n' 'retry = 5' 'retry-all-errors' >> ~/.curlrc
       - name: Install Lix
         uses: samueldr/lix-gha-installer-action@latest
         with:
@@ -31,6 +33,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Make curl retry
+        run: printf '%s\n' 'retry = 5' 'retry-all-errors' >> ~/.curlrc
       - name: Install Lix
         uses: samueldr/lix-gha-installer-action@latest
         with:

@@ -22,6 +22,8 @@ jobs:
         uses: wimpysworld/nothing-but-nix@main
         with:
           hatchet-protocol: carve
+      - name: Make curl retry
+        run: printf '%s\n' 'retry = 5' 'retry-all-errors' >> ~/.curlrc
       - name: Install Lix
         uses: samueldr/lix-gha-installer-action@latest
         with:
@@ -155,6 +157,8 @@ jobs:
         uses: wimpysworld/nothing-but-nix@main
         with:
           hatchet-protocol: carve
+      - name: Make curl retry
+        run: printf '%s\n' 'retry = 5' 'retry-all-errors' >> ~/.curlrc
       - name: Install Lix
         uses: samueldr/lix-gha-installer-action@latest
         with:
@@ -410,6 +414,8 @@ jobs:
         uses: wimpysworld/nothing-but-nix@main
         with:
           hatchet-protocol: rampage
+      - name: Make curl retry
+        run: printf '%s\n' 'retry = 5' 'retry-all-errors' >> ~/.curlrc
       - name: Install Lix
         uses: samueldr/lix-gha-installer-action@latest
         with:
