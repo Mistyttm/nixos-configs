@@ -24,6 +24,7 @@
       prismlauncher
       steam
       wivrn
+      questRouter
       fonts
       cli-tools
       nix-ld
