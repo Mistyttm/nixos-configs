@@ -131,7 +131,7 @@ modules/
   topology.nix                 # nix-topology network diagram definition
   hydra.nix                    # CI/hydra jobset aggregating all nixosConfigurations
   nixos/                       # standalone custom NixOS service modules
-                                # (services.jellystat, services.cleanuparr, etc.)
+                                # (services.jellystat, services.wizarr, etc.)
   features/                     # one flat feature set: reusable NixOS modules
                                  # (flake.nixosModules.*) and home-manager modules
                                  # (flake.homeModules.*), side by side. A file may
@@ -259,7 +259,7 @@ module options.
 ### Custom NixOS service modules (`modules/nixos/`)
 
 Standalone service modules not tied to the dendritic feature tree
-(e.g. `jellystat.nix`, `cleanuparr.nix`) follow standard NixOS module
+(e.g. `jellystat.nix`, `wizarr.nix`) follow standard NixOS module
 conventions internally (`options.services.<name>`, `config = lib.mkIf
 cfg.enable { ... }`) but are still wrapped in
 `flake.nixosModules.<name> = { ... }: { ... };` like everything else.

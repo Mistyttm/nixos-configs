@@ -1,9 +1,5 @@
-{self, ...}: {
+{...}: {
   flake.nixosModules.cleanuparr-service = {...}: {
-    imports = [
-      self.nixosModules.cleanuparr
-    ];
-
     lantian.harden.cleanuparr = {
       enable = false;
       postgresql = true;
@@ -14,7 +10,7 @@
       enable = true;
       openFirewall = true;
       group = "media";
-      settings.database.provider = "postgres";
+      settings.DATABASE_PROVIDER = "postgres";
     };
   };
 }
