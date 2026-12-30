@@ -199,9 +199,9 @@
     "type": "github",
     "owner": "Infinidoge",
     "repo": "nix-minecraft",
-    "rev": "34fdd8abca01d01df3d2049a95fce56f5e8821ef",
-    "narHash": "sha256-f2pm9ZPRhLACP121PNC2YF4cwmlk/v0snZMuHQ2Yccc=",
-    "lastModified": 1798526987,
+    "rev": "2841ef7d6eef05773fb6c84953c8d8ea4ce450f1",
+    "narHash": "sha256-cxbVaKg325Bvr6MUXotKJIQc2Xd5cgBXbFI52YgW7Uw=",
+    "lastModified": 1798609985,
     "public": true
   },
   "nix-topology": {
@@ -305,9 +305,9 @@
     "type": "git",
     "url": "https://tangled.org/tangled.org/core",
     "ref": "HEAD",
-    "rev": "0b35d7157d39b0f54bf54fa928bb8e3010900061",
-    "narHash": "sha256-P5GAH567TRp40pA4hoAa4tnY1WWI9+M1pTHzo1KA0y0=",
-    "lastModified": 1798527559
+    "rev": "ecd3fb6347204ac0877ee3e128e63a0600aad2d6",
+    "narHash": "sha256-FC0i4AXJXHDZh7C+4ro0Fbm/F0+GmiS9UAR5q67+yDA=",
+    "lastModified": 1798569009
   },
   "vpn-confinement": {
     "type": "github",
