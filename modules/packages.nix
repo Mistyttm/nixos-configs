@@ -13,7 +13,7 @@
     lib.genAttrs names (name: callPackage (dir + "/${name}/package.nix") {});
 in {
   flake.overlays.default = _final: prev:
-    callAll prev.callPackage pkgsDir topLevelNames
+    callAll (prev.newScope {inherit inputs;}) pkgsDir topLevelNames
     // {
       pythonPackagesExtensions =
         prev.pythonPackagesExtensions

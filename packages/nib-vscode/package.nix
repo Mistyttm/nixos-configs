@@ -1,21 +1,18 @@
 {
   lib,
   buildNpmPackage,
-  fetchFromGitHub,
+  importNpmLock,
+  inputs,
 }:
 buildNpmPackage (finalAttrs: {
   pname = "nib-vscode";
-  version = "0.1.0-unstable-2026-12-29";
+  inherit (lib.importJSON "${finalAttrs.src}/package.json") version;
 
-  src = fetchFromGitHub {
-    owner = "manic-systems";
-    repo = "nib";
-    rev = "40ff5aa02bc99da986bdfddbb3b9435e524523cf";
-    hash = "sha256-DGjKdBecDTS30nb7tbRZsNtIOZSAi0E75ICd7hSbJvk=";
-  };
-  sourceRoot = "${finalAttrs.src.name}/editors/vscode";
+  src = "${inputs.nib}/editors/vscode";
 
-  npmDepsHash = "sha256-Gya24Svw5USukif1U0ekgyrSQNrdFUP5hk2xdY0kMGw=";
+  # Hashes come from upstream's lockfile, so input updates need no changes here
+  npmDeps = importNpmLock {npmRoot = finalAttrs.src;};
+  inherit (importNpmLock) npmConfigHook;
 
   # vsce's keytar would otherwise be compiled
   npmFlags = ["--ignore-scripts"];
@@ -26,7 +23,7 @@ buildNpmPackage (finalAttrs: {
     npm prune --omit=dev --ignore-scripts
     dest=$out/share/vscode/extensions/${finalAttrs.passthru.vscodeExtUniqueId}
     mkdir -p "$dest"
-    cp -r package.json README.md out node_modules "$dest/"
+    cp -r ${finalAttrs.src}/package.json README.md out node_modules "$dest/"
 
     runHook postInstall
   '';
