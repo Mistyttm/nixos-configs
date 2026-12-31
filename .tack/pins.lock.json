@@ -37,9 +37,9 @@
     "type": "github",
     "owner": "chaotic-cx",
     "repo": "nyx",
-    "rev": "de9af50a255e6263d792571e2b8523291f399987",
-    "narHash": "sha256-rl8S80Gve9WbJ7R1vcvakzC7uiwPFFWvOmGZrWAhnOc=",
-    "lastModified": 1798629143,
+    "rev": "924241fd496d1ba3b69a2222d9072b83d194786d",
+    "narHash": "sha256-IUqgHlrzeO5IzY/u73JoOT8AkUj+jbrwayrZkoXFT50=",
+    "lastModified": 1798633159,
     "public": true
   },
   "devshell": {
@@ -181,9 +181,9 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "e3bfbe50d716a7ed658d08225506be32df01a9d9",
-    "narHash": "sha256-IaguZMRPHfIkNPBiPjqYcJExHly2I5rM6LPM+hXiFew=",
-    "lastModified": 1798585263,
+    "rev": "46a3c95a99f9133876b98b265bfe65a63afdbf4d",
+    "narHash": "sha256-PZmF6FQkEyTeTAyeYvwscWH1UxgyTZv39wgP8ZgiYMg=",
+    "lastModified": 1798672928,
     "public": true
   },
   "nix-index-database": {
@@ -217,9 +217,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-vscode-extensions",
-    "rev": "3620d945ddb3403c063a6edecb6cf43c7d14153a",
-    "narHash": "sha256-QUcEwqCQAhKmqShXTLPACAvq4e8ZHhXNG0BLm6XCG+I=",
-    "lastModified": 1798609729,
+    "rev": "145611b0b816a6bff1317716e2010e14a74e6fef",
+    "narHash": "sha256-TTdV4IwAt4lq9yNdW9gTdy5sL5ZnSg8hflCc/GTOlE0=",
+    "lastModified": 1798696163,
     "public": true
   },
   "nix-wrapper-modules": {
@@ -269,18 +269,18 @@
     "type": "github",
     "owner": "SableClient",
     "repo": "sable-next",
-    "rev": "117eca1b2b495d6895a02fff232f95f728e83d03",
-    "narHash": "sha256-FT49MO0uAGAI8pujcb/RH6Qpp0OAvU7eAKRO4s24aS0=",
-    "lastModified": 1798572239,
+    "rev": "0091de348c44a367825ecd21954f6feb9e0e46c6",
+    "narHash": "sha256-5/vqesBMZcyoLFiK4faCgjUP9WeCe71w2ID5IgNci6Y=",
+    "lastModified": 1798712560,
     "public": true
   },
   "skwd-wall": {
     "type": "github",
     "owner": "liixini",
     "repo": "skwd-wall",
-    "rev": "3f80b1922aa6674065970dc6b78fc948960e84d5",
-    "narHash": "sha256-iXWuCKOidcaAEg6sbnJRGrNfEPjNkcDYmoiW+YJZ74g=",
-    "lastModified": 1792102657,
+    "rev": "bbf0c5fdd865015e54f33e3d90fc1478849ada10",
+    "narHash": "sha256-lLSdBAwRk1ljKTYqHbw6Si0ui+VvkAqN6KcKpDxFzVk=",
+    "lastModified": 1792102658,
     "public": true
   },
   "sops-nix": {
