@@ -1,6 +1,7 @@
 {...}: {
   flake.nixosModules.wivrn = {
     config,
+    lib,
     pkgs,
     ...
   }: {
@@ -22,6 +23,13 @@
           application = [pkgs.wayvr "--show"];
         };
       };
+    };
+
+    # autoStart uses default.target, which is reached before Plasma exports its environment.
+    systemd.user.services.wivrn = {
+      wantedBy = lib.mkForce ["graphical-session.target"];
+      after = ["graphical-session.target"];
+      partOf = ["graphical-session.target"];
     };
   };
 }
