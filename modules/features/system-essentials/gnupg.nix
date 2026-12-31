@@ -54,6 +54,24 @@
         enable = true;
         pinentry.package = pkgs.pinentry-qt; # or pinentry-gnome3, pinentry-curses, etc.
       };
+
+      # With lingering, the key import starts the agent before login, so pinentry misses the desktop's theme.
+      # Its socket starts it again with the session environment.
+      systemd.user.services.gpg-agent-session-env = {
+        Unit = {
+          Description = "Restart gpg-agent with the graphical session environment";
+          After = ["graphical-session-pre.target"];
+          PartOf = ["graphical-session.target"];
+        };
+
+        Service = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          ExecStart = "${pkgs.systemd}/bin/systemctl --user stop gpg-agent.service";
+        };
+
+        Install.WantedBy = ["graphical-session.target"];
+      };
     };
   };
 }
