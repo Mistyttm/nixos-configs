@@ -226,9 +226,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "52f7306ec864dfeb02dca39821d32782b1b37e52",
-    "narHash": "sha256-71bcInF+NSMiYNkYzPLQd66cz1x9EptTAPALkskjSLA=",
-    "lastModified": 1798603320,
+    "rev": "b134d31a363e5a3daf79660da22174ba9602b76d",
+    "narHash": "sha256-npdUpd5KdbUBKfiuWSj3EuuQQK/7fGxHwSJiHcO7fMY=",
+    "lastModified": 1798687232,
     "public": true
   },
   "nixcord": {
@@ -296,9 +296,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "1e4e4decf0a7ce63eaa5987d8d742f1f25155f05",
-    "narHash": "sha256-+gQDWkl4fR7eLwWRKIixNNaC0oUysghLT9Qp5DIqyHk=",
-    "lastModified": 1798094908,
+    "rev": "2741f7199d35ac2faddd8fc74308a0e38a141655",
+    "narHash": "sha256-mUYfI5lbwkV+JiMpxanKvu4cvsJfK4gISxoOIbumCg8=",
+    "lastModified": 1798678734,
     "public": true
   },
   "tangled": {
