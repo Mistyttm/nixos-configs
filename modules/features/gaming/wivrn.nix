@@ -1,5 +1,9 @@
 {...}: {
-  flake.nixosModules.wivrn = {pkgs, ...}: {
+  flake.nixosModules.wivrn = {
+    config,
+    pkgs,
+    ...
+  }: {
     services.wivrn = {
       enable = true;
       package = pkgs.wivrn.override {
@@ -7,21 +11,15 @@
       };
       openFirewall = true;
       autoStart = true;
+      steam = {
+        enable = true;
+        inherit (config.programs.steam) package;
+        importOXRRuntimes = true;
+      };
       config = {
         enable = true;
         json = {
-          scale = 1.0;
-          bitrate = 50000000;
-          encoders = [
-            {
-              encoder = "nvenc";
-              width = 1.0;
-              height = 1.0;
-              offset_x = 0.0;
-              offset_y = 0.0;
-            }
-          ];
-          application = [pkgs.wayvr];
+          application = [pkgs.wayvr "--show"];
         };
       };
     };
