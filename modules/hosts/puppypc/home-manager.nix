@@ -23,6 +23,7 @@
         kitty
         direnv
         gameModding
+        wayvr
         # sable
         mangohud
         # linux-wallpaperengine
