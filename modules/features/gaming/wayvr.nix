@@ -5,8 +5,40 @@
       # General
       language = "English";
       tutorial_graduated = true;
-      autostart_apps = [];
-      pinned_apps = [];
+      autostart_apps = [
+        {
+          name = "VRCVideoCacher";
+          argv = ["VRCVideoCacher" "--no-gui"];
+          env = [];
+          resolution = [1280 720];
+          pos_mode = "Float";
+          userdata = {};
+        }
+      ];
+      # app_id is the .desktop file name; Steam creates the ones for games.
+      pinned_apps = [
+        {
+          app_id = "VRChat";
+          compositor_mode = "Cage";
+          pos_mode = "Floating";
+          orientation_mode = "Wide";
+          res_mode = "Res1080";
+        }
+        {
+          app_id = "Beat Saber";
+          compositor_mode = "Cage";
+          pos_mode = "Floating";
+          orientation_mode = "Wide";
+          res_mode = "Res1080";
+        }
+        {
+          app_id = "vrcx";
+          compositor_mode = "Native";
+          pos_mode = "Floating";
+          orientation_mode = "Wide";
+          res_mode = "Res1080";
+        }
+      ];
       custom_panels = [];
       xwayland_by_default = false;
       osc_out_port = 9000;
@@ -117,5 +149,53 @@
       whisper_gpu = 0;
       whisper_recent_languages = [];
     };
+
+    # Replaces the whole Touch profile. VRChat uses Y for its menu but leaves the menu button free.
+    xdg.configFile."wayvr/openxr_actions.json5".text = builtins.toJSON [
+      {
+        profile = "/interaction_profiles/oculus/touch_controller";
+        pose = {
+          left = "/user/hand/left/input/aim/pose";
+          right = "/user/hand/right/input/aim/pose";
+        };
+        haptic = {
+          left = "/user/hand/left/output/haptic";
+          right = "/user/hand/right/output/haptic";
+        };
+        click = {
+          left = "/user/hand/left/input/trigger/value";
+          right = "/user/hand/right/input/trigger/value";
+        };
+        grab = {
+          left = "/user/hand/left/input/squeeze/value";
+          right = "/user/hand/right/input/squeeze/value";
+        };
+        scroll = {
+          left = "/user/hand/left/input/thumbstick";
+          right = "/user/hand/right/input/thumbstick";
+        };
+        show_hide = {
+          double_click = true;
+          left = "/user/hand/left/input/menu/click";
+        };
+        space_drag.left = "/user/hand/left/input/menu/click";
+        space_reset = {
+          triple_click = true;
+          left = "/user/hand/left/input/menu/click";
+        };
+        click_modifier_right = {
+          left = "/user/hand/left/input/y/touch";
+          right = "/user/hand/right/input/b/touch";
+        };
+        click_modifier_middle = {
+          left = "/user/hand/left/input/x/touch";
+          right = "/user/hand/right/input/a/touch";
+        };
+        move_mouse = {
+          left = "/user/hand/left/input/trigger/touch";
+          right = "/user/hand/right/input/trigger/touch";
+        };
+      }
+    ];
   };
 }
