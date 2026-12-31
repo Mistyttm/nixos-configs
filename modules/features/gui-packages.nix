@@ -20,6 +20,7 @@
       heroic
       gimp
       qbittorrent
+      unityhub
     ];
 
     # Heroic doesn't read STEAM_EXTRA_COMPAT_TOOLS_PATHS; expose Steam's Nix Protons in its own tools dir.
