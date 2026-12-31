@@ -24,6 +24,8 @@
         direnv
         gameModding
         wayvr
+        vrchat
+        vrDesktop
         # sable
         mangohud
         # linux-wallpaperengine
