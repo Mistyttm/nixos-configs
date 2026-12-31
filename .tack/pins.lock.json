@@ -305,9 +305,9 @@
     "type": "git",
     "url": "https://tangled.org/tangled.org/core",
     "ref": "HEAD",
-    "rev": "ecd3fb6347204ac0877ee3e128e63a0600aad2d6",
-    "narHash": "sha256-FC0i4AXJXHDZh7C+4ro0Fbm/F0+GmiS9UAR5q67+yDA=",
-    "lastModified": 1798569009
+    "rev": "de438f6974b7c2e85635e25091d41acfeca6dbda",
+    "narHash": "sha256-G1VHlddqxkWtiOhW26Ejvv3F/qobkl0Q1lybhJwK5Z0=",
+    "lastModified": 1798701144
   },
   "vpn-confinement": {
     "type": "github",
