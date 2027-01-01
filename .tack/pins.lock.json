@@ -37,9 +37,9 @@
     "type": "github",
     "owner": "chaotic-cx",
     "repo": "nyx",
-    "rev": "924241fd496d1ba3b69a2222d9072b83d194786d",
-    "narHash": "sha256-IUqgHlrzeO5IzY/u73JoOT8AkUj+jbrwayrZkoXFT50=",
-    "lastModified": 1798633159,
+    "rev": "b520bb58509251638b7da2be824d281e36e9091a",
+    "narHash": "sha256-YLZ1B+lVVa4mP3L0CaTmtqDH8fBswdanBe5KzMQR1Ow=",
+    "lastModified": 1798756641,
     "public": true
   },
   "devshell": {
@@ -181,9 +181,9 @@
     "type": "github",
     "owner": "xddxdd",
     "repo": "nix-cachyos-kernel",
-    "rev": "46a3c95a99f9133876b98b265bfe65a63afdbf4d",
-    "narHash": "sha256-PZmF6FQkEyTeTAyeYvwscWH1UxgyTZv39wgP8ZgiYMg=",
-    "lastModified": 1798672928,
+    "rev": "8949bdfce3a5e5d67f570c08fe05d3c12241913e",
+    "narHash": "sha256-m0fFxu3KqgF+1zFNkDCWe/xDs5GdzO3vAMdl8OaBnhI=",
+    "lastModified": 1798757911,
     "public": true
   },
   "nix-index-database": {
@@ -217,9 +217,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-vscode-extensions",
-    "rev": "145611b0b816a6bff1317716e2010e14a74e6fef",
-    "narHash": "sha256-TTdV4IwAt4lq9yNdW9gTdy5sL5ZnSg8hflCc/GTOlE0=",
-    "lastModified": 1798696163,
+    "rev": "e2b5f2b50736ce48f7cb2a467871669709d2526e",
+    "narHash": "sha256-ymx984KLIXGo0Ie+4txrRsZyAovELG04e73PvRys/+A=",
+    "lastModified": 1798783508,
     "public": true
   },
   "nix-wrapper-modules": {
@@ -235,9 +235,9 @@
     "type": "github",
     "owner": "4evy",
     "repo": "nixcord",
-    "rev": "001a75c1bc6b5ed128498a854ad1b14690dc8474",
-    "narHash": "sha256-IrEfkyEX30op4/a4xXWQzrIQm0yiFH3tS8hp3CXG8wg=",
-    "lastModified": 1798454582,
+    "rev": "9a0c90b27d29671029eb1320bff0a202b33d5861",
+    "narHash": "sha256-CLrLr7RbvawTFq/fhmLMAWP8PsFiel5uW2VSqpNtf4M=",
+    "lastModified": 1798805214,
     "public": true
   },
   "nixos-hardware": {
@@ -269,9 +269,9 @@
     "type": "github",
     "owner": "SableClient",
     "repo": "sable-next",
-    "rev": "0091de348c44a367825ecd21954f6feb9e0e46c6",
-    "narHash": "sha256-5/vqesBMZcyoLFiK4faCgjUP9WeCe71w2ID5IgNci6Y=",
-    "lastModified": 1798712560,
+    "rev": "5a1f1fc5dffd1ea94b2143e8be17d3098b3bdc2b",
+    "narHash": "sha256-kl8u9jWAMp35UEeSkGPoebT91Rp36PrMgGC0orubl+8=",
+    "lastModified": 1798805298,
     "public": true
   },
   "skwd-wall": {
