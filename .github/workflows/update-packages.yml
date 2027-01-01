@@ -167,6 +167,7 @@ jobs:
           - i-sponsor-block-tv
           - jackify
           - obs-wayland-hotkeys-plus
+          - tweets-2-bsky
           - wizarr
   update-unfree-package:
     runs-on: ubuntu-latest

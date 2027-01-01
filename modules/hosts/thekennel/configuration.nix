@@ -26,6 +26,7 @@
       loki-server
       matrix-alertmanager-bot
       vpn-confinement
+      tweets-2-bsky-service
       motd
     ];
 
